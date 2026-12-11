@@ -18,6 +18,7 @@ import com.vectras.vm.adapters.GithubUserAdapter;
 import com.vectras.vm.utils.CommandUtils;
 import com.anbui.elephant.retrofit2utils.Retrofit2Utils;
 import com.vectras.vm.utils.UIUtils;
+import com.vectras.vm.utils.IntentUtils;
 import com.google.android.material.floatingactionbutton.FloatingActionButton;
 import com.google.android.material.snackbar.Snackbar;
 
@@ -82,23 +83,14 @@ public class AboutActivity extends AppCompatActivity implements View.OnClickList
         btn_clog.setOnClickListener(this);
 
         FloatingActionButton fab = findViewById(R.id.fab);
-        fab.setOnClickListener(view -> {
-            Intent i = new Intent(Intent.ACTION_SEND);
-            i.setType("message/rfc822");
-            i.putExtra(Intent.EXTRA_EMAIL  , new String[]{"noureldeenelsayed1212@gmail.com"});
-            i.putExtra(Intent.EXTRA_SUBJECT, "Vectras User: " + Build.BRAND);
-            i.putExtra(Intent.EXTRA_TEXT   , "Device Model: \n" + Build.MODEL + "\n");
-            try {
-                startActivity(Intent.createChooser(i, "Send mail..."));
-            } catch (android.content.ActivityNotFoundException ex) {
-                Snackbar.make(view, "There are no email clients installed.", Snackbar.LENGTH_LONG)
-                        .setAction("Action", null).show();
-            }
+        // MobiVM: feedback goes to the MobiVM issue tracker on GitHub.
+        fab.setOnClickListener(view -> IntentUtils.openUrl(this, AppConfig.mobivmIssues, true));
 
-        });
+        // Credit the original project (GPL-2.0).
+        findViewById(R.id.tv_based_on).setOnClickListener(v -> IntentUtils.openUrl(this, AppConfig.upstreamRepo, true));
 
         RecyclerView recyclerView = findViewById(R.id.github_users_recycler_view);
-        String[] usernames = {"vectras-team", "xoureldeen"};
+        String[] usernames = {AppConfig.mobivmOwner, "xoureldeen", "vectras-team"};
 
         GithubUserAdapter adapter = new GithubUserAdapter(this, usernames);
         recyclerView.setAdapter(adapter);
@@ -231,36 +223,11 @@ public class AboutActivity extends AppCompatActivity implements View.OnClickList
     @Override
     public void onClick(View v) {
         int id = v.getId();
-            if (id == TG) {
-                String tg = "https://t.me/vectras_os";
-                Intent f = new Intent(Intent.ACTION_VIEW);
-                f.setData(Uri.parse(tg));
-                startActivity(f);
-            } else if (id == YT) {
-                String tw = "https://youtube.com/@xoureldeen";
-                Intent w = new Intent(Intent.ACTION_VIEW);
-                w.setData(Uri.parse(tw));
-                startActivity(w);
-            } else if (id == GT) {
-                String gt = AppConfig.vectrasRepo;
-                Intent g = new Intent(Intent.ACTION_VIEW);
-                g.setData(Uri.parse(gt));
-                startActivity(g);
-            } else if (id == IG) {
-                String ig = "https://vectras.vercel.app";
-                Intent i = new Intent(Intent.ACTION_VIEW);
-                i.setData(Uri.parse(ig));
-                startActivity(i);
-            } else if (id == DD) {
-                String dd = "https://discord.gg/t8TACrKSk7";
-                Intent f = new Intent(Intent.ACTION_VIEW);
-                f.setData(Uri.parse(dd));
-                startActivity(f);
-            } else if (id == FB) {
-                String fb = AppConfig.vectrasWebsite + "community.html";
-                Intent f = new Intent(Intent.ACTION_VIEW);
-                f.setData(Uri.parse(fb));
-                startActivity(f);
+            if (id == GT) {
+                IntentUtils.openUrl(this, AppConfig.vectrasRepo, true);
+            } else if (id == TG || id == DD || id == FB || id == IG || id == YT) {
+                // Vectras community channels are not used by MobiVM; send people to GitHub instead.
+                IntentUtils.openUrl(this, AppConfig.mobivmIssues, true);
             } else if (id == CL) {
                 AlertDialog.Builder alertDialogBuilder = new AlertDialog.Builder(this, R.style.MainDialogTheme);
                 alertDialogBuilder.setTitle("Changelog");

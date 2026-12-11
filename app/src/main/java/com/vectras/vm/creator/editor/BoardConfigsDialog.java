@@ -129,9 +129,15 @@ public class BoardConfigsDialog extends BottomSheetDialogFragment {
             binding.sbvThread.setSubtitle(name);
         })));
 
-        if (MainSettingsManager.getArch(requireContext()).equals(MainSettingsManager.PPC_ARCH)) {
+        if (MainSettingsManager.getArch(requireContext()).equals(MainSettingsManager.PPC_ARCH)
+                || MainSettingsManager.isExtraArch(MainSettingsManager.getArch(requireContext()))) {
             binding.cbvNestedVirtualization.setVisibility(View.GONE);
             binding.sbvThread.setBackground(AppCompatResources.getDrawable(requireContext(), R.drawable.object_shape_bottom_high));
+        }
+
+        // MobiVM: the battery dummy uses ACPI tables, which the Limbo architectures don't have.
+        if (MainSettingsManager.isExtraArch(MainSettingsManager.getArch(requireContext()))) {
+            binding.cbvBattery.setVisibility(View.GONE);
         }
 
 

@@ -77,6 +77,13 @@ public class MainStartVM {
     }
 
     public static void startNow(Activity activity, DataMainRoms vmConfig) {
+        // MobiVM: VMs for the Limbo architectures need the extra emulators; offer to install them first.
+        if (MainSettingsManager.isExtraArch(vmConfig.itemArch)
+                && !com.vectras.vm.manager.ExtraArchInstaller.isBinaryInstalled(activity, vmConfig.itemArch)) {
+            com.vectras.vm.manager.ExtraArchInstaller.ensureInstalled(activity, vmConfig.itemArch, () -> startNow(activity, vmConfig));
+            return;
+        }
+
         breakNow = false;
 
         Config.vmID = vmConfig.vmID;

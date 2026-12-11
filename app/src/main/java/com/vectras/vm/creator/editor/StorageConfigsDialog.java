@@ -606,7 +606,8 @@ public class StorageConfigsDialog extends BottomSheetDialogFragment {
             setDrive(SELECT_DISK_1_FILE_MODE, (configs.hd1.contains("/") ? "" : VmFileManager.getPath(vmId)).concat(configs.hd1));
         }
 
-        if (MainSettingsManager.getArch(getContext()).equals(MainSettingsManager.ARM64_ARCH)) {
+        String arch = MainSettingsManager.getArch(getContext());
+        if (arch.equals(MainSettingsManager.ARM64_ARCH) || arch.equals(MainSettingsManager.ARM_ARCH) || arch.equals(MainSettingsManager.PPC64_ARCH)) {
             binding.lnFloppyContainer.setVisibility(View.GONE);
         } else {
             if (configs.fda != null && !configs.fda.isEmpty()) {
@@ -627,6 +628,20 @@ public class StorageConfigsDialog extends BottomSheetDialogFragment {
         }
 
         binding.svSharedFolder.setChecked(configs.sharedFolder);
+
+        // MobiVM: hard disks 3 and 4.
+        binding.tieHd2.setText(configs.hd2 == null ? "" : configs.hd2);
+        binding.tieHd3.setText(configs.hd3 == null ? "" : configs.hd3);
+        binding.tilHd2.setEndIconOnClickListener(v -> pickDiskInto(binding.tieHd2));
+        binding.tilHd3.setEndIconOnClickListener(v -> pickDiskInto(binding.tieHd3));
+    }
+
+    private void pickDiskInto(TextInputEditText field) {
+        if (!isAdded()) return;
+        FilePickerDialog filePickerDialog = new FilePickerDialog();
+        filePickerDialog.pick(requireActivity(), FilePickerDialog.FIT_PICK_DISK_FILE_MODE, path -> {
+            if (isAdded() && binding != null) field.setText(path);
+        });
     }
 
     private void save() {
@@ -640,6 +655,9 @@ public class StorageConfigsDialog extends BottomSheetDialogFragment {
         configs.cdrom1 = Objects.requireNonNull(binding.tieCdrom1.getText()).toString();
 
         configs.sharedFolder = binding.svSharedFolder.isChecked();
+
+        configs.hd2 = binding.tieHd2.getText() == null ? "" : binding.tieHd2.getText().toString().trim();
+        configs.hd3 = binding.tieHd3.getText() == null ? "" : binding.tieHd3.getText().toString().trim();
     }
 
     private void createOpticalDisk(int mode) {

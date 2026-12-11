@@ -36,6 +36,31 @@
                 android:paddingBottom="16dp"
                 android:text="@string/advanced" />
 
+            <!-- MobiVM: x86 board options (from Limbo PC Emulator) -->
+            <LinearLayout
+                android:id="@+id/ln_board_options"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:paddingHorizontal="16dp"
+                android:paddingBottom="16dp"
+                android:orientation="vertical">
+
+                <com.vectras.vm.view.CheckBoxView
+                    android:id="@+id/cbv_disable_acpi"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginBottom="2dp"
+                    app:setText="@string/disable_acpi"
+                    android:background="@drawable/object_shape_top_high"/>
+
+                <com.vectras.vm.view.CheckBoxView
+                    android:id="@+id/cbv_disable_hpet"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    app:setText="@string/disable_hpet"
+                    android:background="@drawable/object_shape_bottom_high"/>
+            </LinearLayout>
+
             <com.google.android.material.textfield.TextInputLayout
                 android:id="@+id/qemuField"
                 android:layout_width="match_parent"

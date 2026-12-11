@@ -17,6 +17,8 @@ android {
 }
 
 android.namespace 'com.vectras.vm'
+// The loader must look up the main app by its real application ID (MobiVM changed it).
+android.defaultConfig.applicationId project(':app').android.defaultConfig.applicationId
 android.defaultConfig.minSdkVersion 21
 android.buildFeatures.buildConfig true
 android.compileOptions.sourceCompatibility SDK_VERSION

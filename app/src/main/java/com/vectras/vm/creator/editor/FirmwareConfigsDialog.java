@@ -11,11 +11,13 @@ import androidx.appcompat.content.res.AppCompatResources;
 import com.google.android.material.bottomsheet.BottomSheetBehavior;
 import com.google.android.material.bottomsheet.BottomSheetDialog;
 import com.google.android.material.bottomsheet.BottomSheetDialogFragment;
+import com.google.android.material.textfield.TextInputEditText;
 import com.vectras.qemu.MainSettingsManager;
 import com.vectras.vm.R;
 import com.vectras.vm.creator.utils.EditorUtils;
 import com.vectras.vm.creator.utils.VMCreatorSelector;
 import com.vectras.vm.databinding.CreatorFirmwareDialogBinding;
+import com.vectras.vm.file.FilePickerDialog;
 import com.vectras.vm.main.vms.DataMainRoms;
 import com.vectras.vm.utils.DialogUtils;
 
@@ -104,7 +106,8 @@ public class FirmwareConfigsDialog extends BottomSheetDialogFragment {
 
         binding.cbvUselocaltime.setOnCheckedChangeListener((v, isChecked) -> configs.isUseLocalTime = isChecked);
 
-        if (!MainSettingsManager.getArch(requireContext()).equals(MainSettingsManager.X86_64_ARCH) && !MainSettingsManager.getArch(requireContext()).equals(MainSettingsManager.I386_ARCH)) {
+        if (!MainSettingsManager.getArch(requireContext()).equals(MainSettingsManager.X86_64_ARCH) && !MainSettingsManager.getArch(requireContext()).equals(MainSettingsManager.I386_ARCH)
+                && !MainSettingsManager.getArch(requireContext()).equals(MainSettingsManager.ARM_ARCH)) {
             binding.cbvUseuefi.setVisibility(View.GONE);
             binding.cbvUseDefaultBios.setBackground(AppCompatResources.getDrawable(requireContext(), R.drawable.object_shape_single_high));
         } else {
@@ -116,6 +119,15 @@ public class FirmwareConfigsDialog extends BottomSheetDialogFragment {
             binding.cbvUseuefi.setEnabled(isChecked);
         });
 
+        // MobiVM: Linux kernel boot (from Limbo PC Emulator).
+        binding.tilKernel.setEndIconOnClickListener(v -> pickInto(binding.etKernel));
+        binding.tilInitrd.setEndIconOnClickListener(v -> pickInto(binding.etInitrd));
+        binding.tilDtb.setEndIconOnClickListener(v -> pickInto(binding.etDtb));
+        String arch = MainSettingsManager.getArch(requireContext());
+        if (!arch.equals(MainSettingsManager.ARM_ARCH) && !arch.equals(MainSettingsManager.ARM64_ARCH)) {
+            binding.tilDtb.setVisibility(View.GONE);
+        }
+
         load();
     }
 
@@ -126,7 +138,8 @@ public class FirmwareConfigsDialog extends BottomSheetDialogFragment {
 
         binding.cbvShowbootmenu.setChecked(configs.isShowBootMenu);
 
-        if (MainSettingsManager.getArch(requireContext()).equals(MainSettingsManager.X86_64_ARCH)) {
+        if (MainSettingsManager.getArch(requireContext()).equals(MainSettingsManager.X86_64_ARCH)
+                || MainSettingsManager.getArch(requireContext()).equals(MainSettingsManager.ARM_ARCH)) {
             binding.cbvUseuefi.setChecked(configs.isUseUefi);
         } else {
             binding.cbvUseuefi.setVisibility(View.GONE);
@@ -137,6 +150,22 @@ public class FirmwareConfigsDialog extends BottomSheetDialogFragment {
         binding.cbvUseuefi.setEnabled(configs.isUseDefaultBios);
 
         binding.cbvUselocaltime.setChecked(configs.isUseLocalTime);
+
+        binding.etKernel.setText(configs.kernel == null ? "" : configs.kernel);
+        binding.etInitrd.setText(configs.initrd == null ? "" : configs.initrd);
+        binding.etKernelCmdline.setText(configs.kernelCmdline == null ? "" : configs.kernelCmdline);
+        binding.etDtb.setText(configs.dtb == null ? "" : configs.dtb);
+    }
+
+    private void pickInto(TextInputEditText field) {
+        if (!isAdded()) return;
+        new FilePickerDialog().pick(requireActivity(), FilePickerDialog.TYPE_FILE, path -> {
+            if (isAdded() && binding != null) field.setText(path);
+        });
+    }
+
+    private static String textOf(TextInputEditText field) {
+        return field.getText() == null ? "" : field.getText().toString().trim();
     }
 
     private void save() {
@@ -145,5 +174,10 @@ public class FirmwareConfigsDialog extends BottomSheetDialogFragment {
         configs.isUseUefi = binding.cbvUseuefi.isChecked();
         configs.isUseDefaultBios = binding.cbvUseDefaultBios.isChecked();
         configs.isUseLocalTime = binding.cbvUselocaltime.isChecked();
+
+        configs.kernel = textOf(binding.etKernel);
+        configs.initrd = textOf(binding.etInitrd);
+        configs.kernelCmdline = textOf(binding.etKernelCmdline);
+        configs.dtb = textOf(binding.etDtb);
     }
 }

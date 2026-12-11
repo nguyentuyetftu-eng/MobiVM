@@ -38,13 +38,29 @@ public class QemuManager {
     }
 
     public static String getQemuExecutableFile(Context context) {
-        if (MainSettingsManager.getArch(context).equals(MainSettingsManager.I386_ARCH))
-            return "qemu-system-i386";
-        else if (MainSettingsManager.getArch(context).equals(MainSettingsManager.ARM64_ARCH))
-            return "qemu-system-aarch64";
-        else if (MainSettingsManager.getArch(context).equals(MainSettingsManager.PPC_ARCH))
-            return "qemu-system-ppc";
+        return getQemuExecutableForArch(MainSettingsManager.getArch(context));
+    }
 
-        return "qemu-system-x86_64";
+    public static String getQemuExecutableForArch(String arch) {
+        if (arch == null) return "qemu-system-x86_64";
+        switch (arch) {
+            case MainSettingsManager.I386_ARCH:
+                return "qemu-system-i386";
+            case MainSettingsManager.ARM64_ARCH:
+                return "qemu-system-aarch64";
+            case MainSettingsManager.PPC_ARCH:
+                return "qemu-system-ppc";
+            // Added by MobiVM (from Limbo).
+            case MainSettingsManager.ARM_ARCH:
+                return "qemu-system-arm";
+            case MainSettingsManager.PPC64_ARCH:
+                return "qemu-system-ppc64";
+            case MainSettingsManager.SPARC_ARCH:
+                return "qemu-system-sparc";
+            case MainSettingsManager.SPARC64_ARCH:
+                return "qemu-system-sparc64";
+            default:
+                return "qemu-system-x86_64";
+        }
     }
 }

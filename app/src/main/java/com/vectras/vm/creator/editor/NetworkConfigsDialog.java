@@ -114,9 +114,18 @@ public class NetworkConfigsDialog extends BottomSheetDialogFragment {
         } else {
             binding.cbvWifiCardDummy.setChecked(configs.wifi);
         }
+
+        // MobiVM: the Wi-Fi card dummy uses ACPI tables, which only x86 and ARM64 have.
+        if (MainSettingsManager.isExtraArch(MainSettingsManager.getArch(requireContext()))) {
+            binding.cbvWifiCardDummy.setVisibility(View.GONE);
+            binding.sbvCardType.setBackground(AppCompatResources.getDrawable(requireContext(), R.drawable.object_shape_single_high));
+        }
+
+        binding.etPortForwards.setText(configs.portForwards == null ? "" : configs.portForwards);
     }
 
     private void save() {
         configs.wifi = binding.cbvWifiCardDummy.isChecked();
+        configs.portForwards = binding.etPortForwards.getText() == null ? "" : binding.etPortForwards.getText().toString().trim();
     }
 }

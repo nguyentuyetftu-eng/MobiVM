@@ -663,6 +663,11 @@ public class VMManager {
             case MainSettingsManager.PPC_ARCH, "PowerPC":
                 MainSettingsManager.setArchPpc(_activity);
                 break;
+            // MobiVM: architectures from Limbo PC Emulator.
+            case MainSettingsManager.ARM_ARCH, MainSettingsManager.PPC64_ARCH,
+                 MainSettingsManager.SPARC_ARCH, MainSettingsManager.SPARC64_ARCH:
+                MainSettingsManager.setArch(_activity, _arch);
+                break;
             default:
                 MainSettingsManager.setArchX86_64(_activity);
                 break;

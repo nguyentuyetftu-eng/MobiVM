@@ -622,7 +622,8 @@ public class SetupWizard2Activity extends AppCompatActivity {
                         MainSettingsManager.setCoreSetupVersion(SetupWizard2Activity.this, AppConfig.coreSetupVersion);
                         MainSettingsManager.setsetUpWithManualSetupBefore(SetupWizard2Activity.this, isCustomSetupMode);
                         uiController(STEP_JOIN_COMMUNITY);
-                        if (ACTION == ACTION_SYSTEM_UPDATE) uiControllerFinalSteps(STEP_FINISH);
+                        // MobiVM: skip the Vectras community and donation steps.
+                        uiControllerFinalSteps(STEP_FINISH);
                     });
                 } else {
                     runOnUiThread(() -> {

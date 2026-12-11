@@ -52,6 +52,25 @@
                 app:setText="@string/wifi_card_dummy"
                 android:background="@drawable/object_shape_bottom_high"/>
 
+            <!-- MobiVM: port forwarding (from Limbo PC Emulator) -->
+            <com.google.android.material.textfield.TextInputLayout
+                android:id="@+id/til_port_forwards"
+                style="@style/Widget.Material3.TextInputLayout.OutlinedBox"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="16dp"
+                android:hint="@string/port_forwarding"
+                app:helperText="@string/port_forwarding_hint"
+                app:helperTextEnabled="true">
+
+                <com.google.android.material.textfield.TextInputEditText
+                    android:id="@+id/et_port_forwards"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:inputType="text|textNoSuggestions"
+                    android:singleLine="true" />
+            </com.google.android.material.textfield.TextInputLayout>
+
         </LinearLayout>
     </androidx.core.widget.NestedScrollView>
 </LinearLayout>

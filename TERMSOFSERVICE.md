@@ -1,14 +1,16 @@
-# Vectras VM — Terms of Service
+# MobiVM — Terms of Service
 
-Last updated: October 8, 2026
+Last updated: December 9, 2026
+
+MobiVM is a modified version (fork) of Vectras VM by xoureldeen and contributors (https://github.com/xoureldeen/Vectras-VM-Android), distributed under the GNU General Public License, version 2.
 
 ## 1. Scope and project contact
 
-These terms describe the conditions for using this maintained build of Vectras VM and its project-provided download and information features. Vectras VM is an open-source Android application for configuring and running virtual machines, importing and exporting virtual disks and ROM packages, and using a local Linux environment and terminal.
+These terms describe the conditions for using this maintained build of MobiVM and its project-provided download and information features. MobiVM is an open-source Android application for configuring and running virtual machines, importing and exporting virtual disks and ROM packages, and using a local Linux environment and terminal.
 
-Project source: https://github.com/xoureldeen/Vectras-VM-Android
-Project download metadata: https://github.com/xoureldeen/vectras-vm-bucket
-Contact: noureldeenelsayed1212@gmail.com
+Project source: https://github.com/nguyentuyetftu-eng/MobiVM
+Project download metadata: https://github.com/nguyentuyetftu-eng/MobiVM/tree/main/web/data
+Contact: open an issue at https://github.com/nguyentuyetftu-eng/MobiVM/issues
 
 Please read these terms and the Privacy Policy before using the application. These terms do not replace or restrict rights granted by the applicable open-source licenses, and viewing this document is not a separate acceptance or account-registration process.
 
@@ -42,7 +44,7 @@ The project does not guarantee uninterrupted downloads, permanent store listings
 
 ## 6. Support and privacy
 
-Support is provided on a best-effort basis without a promised response time. The About screen can open your email application with device information in a draft; sending that draft is your choice. Do not send passwords, private keys, confidential virtual disks, or unnecessary personal information. Review logs and screenshots before sharing them, particularly in public issues.
+Support is provided on a best-effort basis without a promised response time. The About screen can open the MobiVM issue tracker on GitHub; posting an issue is your choice. Do not send passwords, private keys, confidential virtual disks, or unnecessary personal information. Review logs and screenshots before sharing them, particularly in public issues.
 
 The Privacy Policy explains local storage, network requests, optional sharing, permissions, Android backup, and third-party services for this build. Other forks or modified builds may behave differently.
 
@@ -62,4 +64,4 @@ You may stop using the application at any time. Before uninstalling or clearing 
 
 ## 9. Questions
 
-For questions about these terms or project-provided resources, contact noureldeenelsayed1212@gmail.com. For licensing questions about third-party content, also consult its rights holder and license documentation.
+For questions about these terms or project-provided resources, open an issue at https://github.com/nguyentuyetftu-eng/MobiVM/issues. For licensing questions about third-party content, also consult its rights holder and license documentation.

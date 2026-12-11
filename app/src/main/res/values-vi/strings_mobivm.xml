@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="mobivm_based_on">Dựa trên Vectras VM (GPL-2.0). Chạm để xem dự án gốc.</string>
+
+    <string name="limbo_architectures">Thêm kiến trúc (từ Limbo)</string>
+    <string name="note_for_selecting_arm">Máy virt chung, Raspberry Pi 2 và các bo mạch Versatile. Dành cho Linux ARM 32-bit.</string>
+    <string name="note_for_selecting_ppc64">IBM pSeries (POWER) và Power Mac G5. Dành cho Linux và BSD PowerPC 64-bit.</string>
+    <string name="note_for_selecting_sparc">Sun SPARCstation (sun4m). Dành cho Solaris, NetBSD, OpenBSD và Linux đời cũ.</string>
+    <string name="note_for_selecting_sparc64">Sun Ultra (sun4u). Dành cho Linux và BSD SPARC 64-bit.</string>
+
+    <string name="extra_arch_install_title">Cài thêm trình giả lập?</string>
+    <string name="extra_arch_install_content">Kiến trúc này cần các trình giả lập chưa được cài (ARM 32-bit, PowerPC 64, SPARC và SPARC64). Chúng sẽ được tải từ kho gói của Alpine Linux, khoảng 20–40 MB.</string>
+    <string name="extra_arch_install_button">Cài đặt</string>
+    <string name="extra_arch_installing">Đang cài trình giả lập…</string>
+    <string name="extra_arch_install_done">Đã cài xong các trình giả lập.</string>
+    <string name="extra_arch_install_failed">Không cài được các trình giả lập. Hãy kiểm tra kết nối mạng rồi thử lại.</string>
+    <string name="extra_arch_needs_setup">Hãy hoàn tất cài đặt QEMU trước, rồi thử lại.</string>
+
+    <string name="linux_kernel_boot">Khởi động nhân Linux (từ Limbo)</string>
+    <string name="kernel_boot_hint">Không bắt buộc. Khởi động thẳng nhân Linux, không cần trình nạp khởi động. Để trống để khởi động từ ổ đĩa.</string>
+    <string name="kernel_image">Nhân (bzImage, zImage, vmlinuz)</string>
+    <string name="initrd_image">Ổ đĩa RAM khởi động (initrd)</string>
+    <string name="kernel_cmdline">Tham số dòng lệnh của nhân (-append)</string>
+    <string name="dtb_file">Cây thiết bị (DTB, chỉ cho ARM)</string>
+
+    <string name="port_forwarding">Chuyển tiếp cổng (từ Limbo)</string>
+    <string name="port_forwarding_hint">Ví dụ: 2222:22, 8080:80, udp:5353:53. Cổng của điện thoại đứng trước, sau đó là cổng của máy ảo.</string>
+
+    <string name="more_hard_disks">Thêm ổ cứng (từ Limbo)</string>
+    <string name="hard_disk_3">Ổ cứng 3</string>
+    <string name="hard_disk_4">Ổ cứng 4</string>
+
+    <string name="disable_acpi">Tắt ACPI (từ Limbo)</string>
+    <string name="disable_hpet">Tắt bộ định thời HPET (từ Limbo)</string>
+</resources>

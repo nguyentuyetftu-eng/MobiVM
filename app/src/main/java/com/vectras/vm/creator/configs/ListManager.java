@@ -28,8 +28,90 @@ public class ListManager {
         return switch (arch) {
             case MainSettingsManager.ARM64_ARCH -> cpusArm64(context);
             case MainSettingsManager.PPC_ARCH -> cpusPpc(context);
+            case MainSettingsManager.ARM_ARCH -> cpusArm(context);
+            case MainSettingsManager.PPC64_ARCH -> cpusPpc64(context);
+            case MainSettingsManager.SPARC_ARCH -> cpusSparc(context);
+            case MainSettingsManager.SPARC64_ARCH -> cpusSparc64(context);
             default -> cpusX8664(context);
         };
+    }
+
+    // ---- Architectures added by MobiVM (from Limbo PC Emulator) ----
+
+    public static ArrayList<HashMap<String, Object>> cpusArm(Context context) {
+        ArrayList<HashMap<String, Object>> list = new ArrayList<>();
+        UniversalPickerDialog.putToList(list, context.getString(R.string.defaulttext), "");
+        UniversalPickerDialog.putToList(list, context.getString(R.string.max_cpu), "max");
+        UniversalPickerDialog.putToList(list, context.getString(R.string.cortex_a15), "cortex-a15");
+        UniversalPickerDialog.putToList(list, context.getString(R.string.cortex_a9), "cortex-a9");
+        UniversalPickerDialog.putToList(list, context.getString(R.string.cortex_a8), "cortex-a8");
+        UniversalPickerDialog.putToList(list, context.getString(R.string.cortex_a7), "cortex-a7");
+        UniversalPickerDialog.putToList(list, context.getString(R.string.cpu_arm1176), "arm1176");
+        UniversalPickerDialog.putToList(list, context.getString(R.string.cpu_arm926), "arm926");
+        return list;
+    }
+
+    public static ArrayList<HashMap<String, Object>> cpusPpc64(Context context) {
+        ArrayList<HashMap<String, Object>> list = new ArrayList<>();
+        UniversalPickerDialog.putToList(list, context.getString(R.string.defaulttext), "");
+        UniversalPickerDialog.putToList(list, context.getString(R.string.cpu_power10), "power10");
+        UniversalPickerDialog.putToList(list, context.getString(R.string.cpu_power9), "power9");
+        UniversalPickerDialog.putToList(list, context.getString(R.string.cpu_power8), "power8");
+        UniversalPickerDialog.putToList(list, context.getString(R.string.cpu_ppc970), "970fx");
+        return list;
+    }
+
+    public static ArrayList<HashMap<String, Object>> cpusSparc(Context context) {
+        ArrayList<HashMap<String, Object>> list = new ArrayList<>();
+        // QEMU's SPARC CPU names contain spaces, so they are quoted for the shell.
+        UniversalPickerDialog.putToList(list, context.getString(R.string.defaulttext), "");
+        UniversalPickerDialog.putToList(list, context.getString(R.string.cpu_mb86904), "'Fujitsu MB86904'");
+        UniversalPickerDialog.putToList(list, context.getString(R.string.cpu_supersparc2), "'TI SuperSparc II'");
+        UniversalPickerDialog.putToList(list, context.getString(R.string.cpu_microsparc1), "'TI MicroSparc I'");
+        return list;
+    }
+
+    public static ArrayList<HashMap<String, Object>> cpusSparc64(Context context) {
+        ArrayList<HashMap<String, Object>> list = new ArrayList<>();
+        UniversalPickerDialog.putToList(list, context.getString(R.string.defaulttext), "");
+        UniversalPickerDialog.putToList(list, context.getString(R.string.cpu_ultrasparc2i), "'TI UltraSparc IIi'");
+        UniversalPickerDialog.putToList(list, context.getString(R.string.cpu_ultrasparc3), "'Sun UltraSparc III'");
+        UniversalPickerDialog.putToList(list, context.getString(R.string.cpu_ultrasparc4), "'Sun UltraSparc IV'");
+        return list;
+    }
+
+    public static ArrayList<HashMap<String, Object>> machinesArm(Context context) {
+        ArrayList<HashMap<String, Object>> list = new ArrayList<>();
+        UniversalPickerDialog.putToList(list, context.getString(R.string.m_arm_virt), "virt");
+        UniversalPickerDialog.putToList(list, context.getString(R.string.m_versatilepb), "versatilepb");
+        UniversalPickerDialog.putToList(list, context.getString(R.string.m_vexpress_a9), "vexpress-a9");
+        UniversalPickerDialog.putToList(list, context.getString(R.string.m_vexpress_a15), "vexpress-a15");
+        UniversalPickerDialog.putToList(list, context.getString(R.string.m_raspi2b), "raspi2b");
+        return list;
+    }
+
+    public static ArrayList<HashMap<String, Object>> machinesPpc64(Context context) {
+        ArrayList<HashMap<String, Object>> list = new ArrayList<>();
+        UniversalPickerDialog.putToList(list, context.getString(R.string.m_pseries), "pseries");
+        UniversalPickerDialog.putToList(list, context.getString(R.string.m_mac99_g5), "mac99");
+        return list;
+    }
+
+    public static ArrayList<HashMap<String, Object>> machinesSparc(Context context) {
+        ArrayList<HashMap<String, Object>> list = new ArrayList<>();
+        UniversalPickerDialog.putToList(list, context.getString(R.string.m_ss5), "SS-5");
+        UniversalPickerDialog.putToList(list, context.getString(R.string.m_ss10), "SS-10");
+        UniversalPickerDialog.putToList(list, context.getString(R.string.m_ss20), "SS-20");
+        UniversalPickerDialog.putToList(list, context.getString(R.string.m_ss600mp), "SS-600MP");
+        UniversalPickerDialog.putToList(list, context.getString(R.string.m_sparc_lx), "LX");
+        UniversalPickerDialog.putToList(list, context.getString(R.string.m_sparc_classic), "SPARCClassic");
+        return list;
+    }
+
+    public static ArrayList<HashMap<String, Object>> machinesSparc64(Context context) {
+        ArrayList<HashMap<String, Object>> list = new ArrayList<>();
+        UniversalPickerDialog.putToList(list, context.getString(R.string.m_sun4u), "sun4u");
+        return list;
     }
 
     public static ArrayList<HashMap<String, Object>> cpusX8664(Context context) {
@@ -124,6 +206,14 @@ public class ListManager {
         if (arch.equals(MainSettingsManager.PPC_ARCH)) {
             UniversalPickerDialog.putToList(list, "1", "1");
             UniversalPickerDialog.putToList(list, "2", "2");
+        } else if (arch.equals(MainSettingsManager.SPARC64_ARCH)) {
+            // QEMU's sun4u machine has a single CPU.
+            UniversalPickerDialog.putToList(list, "1", "1");
+        } else if (arch.equals(MainSettingsManager.SPARC_ARCH)) {
+            // SPARCstation 10/20 and 600MP take up to 4 CPUs; SPARCstation 5 only 1.
+            UniversalPickerDialog.putToList(list, "1", "1");
+            UniversalPickerDialog.putToList(list, "2", "2");
+            UniversalPickerDialog.putToList(list, "4", "4");
         } else {
             CpuHelper cpuHelper = new CpuHelper();
             int cores = cpuHelper.getCpuCores();
@@ -143,7 +233,8 @@ public class ListManager {
         UniversalPickerDialog.putToList(list, "1", "1");
 
         if (!(arch.equals(MainSettingsManager.ARM64_ARCH)
-                || arch.equals(MainSettingsManager.PPC_ARCH)))
+                || arch.equals(MainSettingsManager.PPC_ARCH)
+                || MainSettingsManager.isExtraArch(arch)))
             UniversalPickerDialog.putToList(list, "2", "2");
 
         return list;
@@ -153,6 +244,10 @@ public class ListManager {
         return switch (arch) {
             case MainSettingsManager.ARM64_ARCH -> machinesArm64(context);
             case MainSettingsManager.PPC_ARCH -> machinesPpc(context);
+            case MainSettingsManager.ARM_ARCH -> machinesArm(context);
+            case MainSettingsManager.PPC64_ARCH -> machinesPpc64(context);
+            case MainSettingsManager.SPARC_ARCH -> machinesSparc(context);
+            case MainSettingsManager.SPARC64_ARCH -> machinesSparc64(context);
             default -> machinesX8664(context);
         };
     }
@@ -279,6 +374,8 @@ public class ListManager {
         UniversalPickerDialog.putToList(list, context.getString(R.string.virtio_vga), "virtio-vga");
         UniversalPickerDialog.putToList(list, context.getString(R.string.bochs), "bochs-display");
         UniversalPickerDialog.putToList(list, context.getString(R.string.ati), "ati-vga");
+        // Added by MobiVM. Keep new entries at the end: VMs store the list position.
+        UniversalPickerDialog.putToList(list, context.getString(R.string.virtio_gpu_pci), "virtio-gpu-pci");
         return list;
     }
 

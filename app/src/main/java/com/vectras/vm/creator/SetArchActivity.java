@@ -17,6 +17,7 @@ import com.vectras.qemu.MainSettingsManager;
 import com.vectras.vm.R;
 import com.vectras.vm.databinding.ActivitySetArchBinding;
 import com.vectras.vm.main.MainActivity;
+import com.vectras.vm.manager.ExtraArchInstaller;
 import com.vectras.vm.utils.DialogUtils;
 import com.vectras.vm.utils.FileUtils;
 import com.vectras.vm.utils.IntentUtils;
@@ -41,6 +42,11 @@ public class SetArchActivity extends AppCompatActivity implements View.OnClickLi
         binding.archx8664.setOnClickListener(this);
         binding.archarm64.setOnClickListener(this);
         binding.archppc.setOnClickListener(this);
+        // MobiVM: architectures from Limbo PC Emulator.
+        binding.archarm.setOnClickListener(this);
+        binding.archppc64.setOnClickListener(this);
+        binding.archsparc.setOnClickListener(this);
+        binding.archsparc64.setOnClickListener(this);
         binding.webBtn.setOnClickListener(this);
         binding.buttongetcm.setVisibility(View.GONE);
         binding.bntimport.setOnClickListener(this);
@@ -126,6 +132,14 @@ public class SetArchActivity extends AppCompatActivity implements View.OnClickLi
 
             startActivity(new Intent(activity, VMCreatorActivity.class));
             finish();
+        } else if (id == R.id.archarm) {
+            openCreatorFor(MainSettingsManager.ARM_ARCH);
+        } else if (id == R.id.archppc64) {
+            openCreatorFor(MainSettingsManager.PPC64_ARCH);
+        } else if (id == R.id.archsparc) {
+            openCreatorFor(MainSettingsManager.SPARC_ARCH);
+        } else if (id == R.id.archsparc64) {
+            openCreatorFor(MainSettingsManager.SPARC64_ARCH);
         } else if (id == R.id.webBtn) {
             IntentUtils.openUrl(this, "https://www.qemu.org/");
         } else if (id == R.id.bntimport) {
@@ -135,6 +149,15 @@ public class SetArchActivity extends AppCompatActivity implements View.OnClickLi
             startActivity(intent);
             finish();
         }
+    }
+
+    /** MobiVM: install the extra emulators if needed, then open the VM creator. */
+    private void openCreatorFor(String arch) {
+        ExtraArchInstaller.ensureInstalled(this, arch, () -> {
+            MainSettingsManager.setArch(this, arch);
+            startActivity(new Intent(activity, VMCreatorActivity.class));
+            finish();
+        });
     }
 
     @Override

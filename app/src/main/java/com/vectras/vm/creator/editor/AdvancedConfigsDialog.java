@@ -3,6 +3,7 @@ package com.vectras.vm.creator.editor;
 import android.content.DialogInterface;
 import android.content.Intent;
 import android.os.Bundle;
+import android.view.View;
 import android.widget.FrameLayout;
 
 import androidx.annotation.NonNull;
@@ -10,6 +11,7 @@ import androidx.annotation.NonNull;
 import com.google.android.material.bottomsheet.BottomSheetBehavior;
 import com.google.android.material.bottomsheet.BottomSheetDialog;
 import com.google.android.material.bottomsheet.BottomSheetDialogFragment;
+import com.vectras.qemu.MainSettingsManager;
 import com.vectras.vm.R;
 import com.vectras.vm.creator.QemuParamsEditorActivity;
 import com.vectras.vm.creator.utils.EditorUtils;
@@ -126,9 +128,18 @@ public class AdvancedConfigsDialog extends BottomSheetDialogFragment {
         if (!isAdded()) return;
 
         binding.qemu.setText(configs.itemExtra);
+
+        // MobiVM: ACPI/HPET switches only apply to PC (x86) machines.
+        String arch = MainSettingsManager.getArch(requireContext());
+        boolean x86 = arch.equals(MainSettingsManager.X86_64_ARCH) || arch.equals(MainSettingsManager.I386_ARCH);
+        binding.lnBoardOptions.setVisibility(x86 ? View.VISIBLE : View.GONE);
+        binding.cbvDisableAcpi.setChecked(configs.disableAcpi);
+        binding.cbvDisableHpet.setChecked(configs.disableHpet);
     }
 
     private void save() {
         configs.itemExtra = Objects.requireNonNull(binding.qemu.getText()).toString();
+        configs.disableAcpi = binding.cbvDisableAcpi.isChecked();
+        configs.disableHpet = binding.cbvDisableHpet.isChecked();
     }
 }

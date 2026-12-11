@@ -556,6 +556,10 @@ public class VMCreatorActivity extends AppCompatActivity {
                 current.nvirt = true;
             }
             case MainSettingsManager.PPC_ARCH -> current.cores = 0;
+            // MobiVM (from Limbo): sensible defaults for the extra architectures.
+            case MainSettingsManager.ARM_ARCH, MainSettingsManager.PPC64_ARCH ->
+                    current.cores = Math.min(1, VMCreatorSelector.getCpuCorePosition(new CpuHelper().getCpuCores() - 1));
+            case MainSettingsManager.SPARC_ARCH, MainSettingsManager.SPARC64_ARCH -> current.cores = 0;
         }
 
         current.memory = 512;
@@ -569,6 +573,33 @@ public class VMCreatorActivity extends AppCompatActivity {
 
         // TCG (multi-threaded) : TCG (single-threaded)
         current.accel = DeviceUtils.is64bit() ? 2 : 1;
+
+        switch (currentArch) {
+            case MainSettingsManager.ARM_ARCH -> {
+                current.graphicCard = 9; // Virtio GPU (PCI), shown on the generic virt machine
+                current.networkCard = 17; // Virtio network
+                current.soundCard = 0;
+                current.mouse = 2; // USB tablet
+                current.keyboard = 1; // USB keyboard
+            }
+            case MainSettingsManager.PPC64_ARCH -> {
+                current.memory = 1024;
+                current.soundCard = 0;
+                current.mouse = 2; // pSeries has no PS/2 port
+                current.keyboard = 1;
+            }
+            case MainSettingsManager.SPARC_ARCH -> {
+                current.memory = 256; // SPARCstation 5 limit
+                current.soundCard = 0;
+                current.accel = 1; // single-threaded TCG
+            }
+            case MainSettingsManager.SPARC64_ARCH -> {
+                current.soundCard = 0;
+                current.accel = 1;
+            }
+            default -> {
+            }
+        }
     }
 
     private void checkVMID() {

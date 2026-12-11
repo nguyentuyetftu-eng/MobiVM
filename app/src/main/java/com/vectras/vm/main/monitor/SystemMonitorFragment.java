@@ -253,6 +253,11 @@ public class SystemMonitorFragment extends Fragment {
                                 binding.tvQemustatus.setText(getString(R.string.status_qemu) + " " + (result.contains("qemu-system-aarch64 -qmp") ? getString(R.string.running) : getString(R.string.stopped)) + ".");
                         case "PPC" ->
                                 binding.tvQemustatus.setText(getString(R.string.status_qemu) + " " + (result.contains("qemu-system-ppc -qmp") ? getString(R.string.running) : getString(R.string.stopped)) + ".");
+                        // MobiVM: architectures from Limbo PC Emulator.
+                        case "ARM", "PPC64", "SPARC", "SPARC64" -> {
+                            String exe = com.vectras.vm.manager.QemuManager.getQemuExecutableForArch(currentArch);
+                            binding.tvQemustatus.setText(getString(R.string.status_qemu) + " " + (result.contains(exe + " -qmp") ? getString(R.string.running) : getString(R.string.stopped)) + ".");
+                        }
                         default -> binding.tvQemustatus.setText(getString(R.string.status_qemu) + " " + getString(R.string.stopped) + ".");
                     }
 

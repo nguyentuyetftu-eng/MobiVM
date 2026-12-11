@@ -46,6 +46,16 @@ public class MainSettingsManager extends AppCompatActivity
     public static final String X86_64_ARCH = "X86_64";
     public static final String ARM64_ARCH = "ARM64";
     public static final String PPC_ARCH = "PPC";
+    // Architectures added by MobiVM (from Limbo PC Emulator).
+    public static final String ARM_ARCH = "ARM";
+    public static final String PPC64_ARCH = "PPC64";
+    public static final String SPARC_ARCH = "SPARC";
+    public static final String SPARC64_ARCH = "SPARC64";
+
+    /** True for the architectures MobiVM added on top of Vectras VM. */
+    public static boolean isExtraArch(String arch) {
+        return ARM_ARCH.equals(arch) || PPC64_ARCH.equals(arch) || SPARC_ARCH.equals(arch) || SPARC64_ARCH.equals(arch);
+    }
 
     public static final int THEME_DEFAULT = 0;
     public static final int THEME_LIGHT = 1;

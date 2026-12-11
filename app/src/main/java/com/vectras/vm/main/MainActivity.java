@@ -361,7 +361,7 @@ public class MainActivity extends AppCompatActivity implements RomStoreFragment.
         checkMissingLibraries(this);
 
         setupDrawer();
-        DialogUtils.joinTelegram(this);
+        // MobiVM: no Telegram prompt (Vectras community channel).
         NotificationUtils.clearAll(this);
 
         if (MainSettingsManager.getPromptUpdateVersion(this))

@@ -1,0 +1,115 @@
+name: Build MobiVM APK
+
+on:
+  push:
+    branches: [main]
+    paths-ignore:
+      - 'web/**'
+      - '**/*.md'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: mobivm-build
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    env:
+      MOBIVM_KEY_ALIAS: mobivm
+
+    steps:
+      - name: Check out
+        uses: actions/checkout@v4
+
+      - name: Set up JDK 21
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+          cache: gradle
+
+      # The signing key comes from two repository secrets:
+      #   MOBIVM_KEYSTORE_B64       base64 of mobivm.jks
+      #   MOBIVM_KEYSTORE_PASSWORD  its password
+      # Without them the APK is signed with a throwaway key, so it can't update an installed copy.
+      - name: Prepare signing key
+        id: signing
+        env:
+          KEYSTORE_B64: ${{ secrets.MOBIVM_KEYSTORE_B64 }}
+          KEYSTORE_PASSWORD: ${{ secrets.MOBIVM_KEYSTORE_PASSWORD }}
+        run: |
+          if [ -n "$KEYSTORE_B64" ] && [ -n "$KEYSTORE_PASSWORD" ]; then
+            echo "$KEYSTORE_B64" | base64 --decode > mobivm.jks
+            echo "MOBIVM_STORE_PASSWORD=$KEYSTORE_PASSWORD" >> "$GITHUB_ENV"
+            echo "MOBIVM_KEY_PASSWORD=$KEYSTORE_PASSWORD" >> "$GITHUB_ENV"
+            echo "kind=release" >> "$GITHUB_OUTPUT"
+          else
+            echo "::warning title=Temporary signing key::Secrets MOBIVM_KEYSTORE_B64 and MOBIVM_KEYSTORE_PASSWORD are not set, so this APK is signed with a throwaway key."
+            keytool -genkeypair -keystore mobivm.jks -storetype PKCS12 -alias mobivm -keyalg RSA -keysize 2048 \
+              -validity 10000 -storepass mobivm-dev -keypass mobivm-dev -dname "CN=MobiVM test build"
+            echo "kind=test" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Build release APKs
+        run: |
+          chmod +x gradlew
+          set -o pipefail
+          ./gradlew assembleRelease --stacktrace --no-daemon 2>&1 | tee build.log
+
+      - name: Report build errors
+        if: failure()
+        run: |
+          [ -f build.log ] || exit 0
+          grep -nE "error:|^e: |FAILURE|What went wrong|Execution failed|cannot find symbol|AAPT|ERROR:|> Could not" -A 4 build.log | head -200 > errors.txt || true
+          [ -s errors.txt ] || tail -150 build.log > errors.txt
+          python3 - <<'PY'
+          text = open('errors.txt', errors='replace').read()[-50000:]
+          text = text.replace('%', '%25').replace('\r', '').replace('\n', '%0A')
+          print('::error title=Gradle build failed::' + text)
+          PY
+
+      - name: Upload build log
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: build-log
+          path: build.log
+          if-no-files-found: ignore
+
+      - name: Upload APKs
+        uses: actions/upload-artifact@v4
+        with:
+          name: MobiVM-apks
+          path: app/build/outputs/apk/release/*.apk
+          if-no-files-found: error
+
+      - name: Publish release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          KIND: ${{ steps.signing.outputs.kind }}
+        run: |
+          VERSION=$(grep -m1 'versionName' app/build.gradle | sed -E 's/.*"(.*)".*/\1/')
+          TAG="v${VERSION}-build${GITHUB_RUN_NUMBER}"
+          {
+            echo "MobiVM ${VERSION}, build ${GITHUB_RUN_NUMBER} (commit ${GITHUB_SHA::7})."
+            echo
+            echo "Which file to install:"
+            echo "- **MobiVM-arm64-v8a**: almost all phones from the last several years."
+            echo "- **MobiVM-armeabi-v7a**: old 32-bit phones."
+            echo "- **MobiVM-universal**: works everywhere but is the largest download."
+            if [ "$KIND" = "test" ]; then
+              echo
+              echo "This build is signed with a temporary key, so a later build can't install over it."
+            fi
+            echo
+            echo "MobiVM is based on Vectras VM (GPL-2.0): https://github.com/xoureldeen/Vectras-VM-Android"
+          } > notes.md
+          gh release create "$TAG" app/build/outputs/apk/release/*.apk \
+            --title "MobiVM ${VERSION} (build ${GITHUB_RUN_NUMBER})" \
+            --notes-file notes.md \
+            --target "$GITHUB_SHA"

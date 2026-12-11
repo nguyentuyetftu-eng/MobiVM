@@ -109,6 +109,25 @@ public class DataMainRoms {
     )
     public String itemExtra = "";
 
+    // ---- Added by MobiVM (features from Limbo PC Emulator) ----
+
+    // Linux kernel boot: -kernel / -initrd / -append / -dtb
+    public String kernel = "";
+    public String initrd = "";
+    public String kernelCmdline = "";
+    public String dtb = "";
+
+    // User-mode networking port forwards, e.g. "2222:22, 8080:80, udp:5353:53"
+    public String portForwards = "";
+
+    // Hard disks 3 and 4
+    public String hd2 = "";
+    public String hd3 = "";
+
+    // x86 board options
+    public boolean disableAcpi;
+    public boolean disableHpet;
+
     // Deprecated
 
     @Deprecated

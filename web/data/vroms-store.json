@@ -1,0 +1,40 @@
+[
+    {
+        "rom_name": "KolibriOS",
+        "rom_icon": "https://raw.githubusercontent.com/nguyentuyetftu-eng/MobiVM/main/web/data/icons/kolibri.png",
+        "rom_url": "https://github.com/xoureldeen/vectras-vm-bucket/releases/download/v1.0.0/KolibriOS.cvbi",
+        "rom_path": "KolibriOS.cvbi",
+        "rom_avail": true,
+        "gui": true,
+        "rom_size": "CVBI",
+        "rom_arch": "X86_64",
+        "rom_kernel": "kolibrios",
+        "rom_extra": "",
+        "finalromfilename": "",
+        "desc": "KolibriOS is a compact operating system built around an assembly-language kernel. Its lightweight graphical desktop includes text and image tools, utilities, and games. Explore an alternative to Windows and Linux with a small footprint and a focus on speed.",
+        "file_size": "48.9 MiB",
+        "creator": "tokaevUser",
+        "verified": true,
+        "vecid": "kolibrios-cvbi",
+        "id": ""
+    },
+    {
+        "rom_name": "Damn Small Linux",
+        "rom_icon": "https://raw.githubusercontent.com/nguyentuyetftu-eng/MobiVM/main/web/data/icons/dsl.jpg",
+        "rom_url": "https://github.com/xoureldeen/vectras-vm-bucket/releases/download/v1.0.0/Damn.Small.Linux.cvbi",
+        "rom_path": "Damn.Small.Linux.cvbi",
+        "rom_avail": true,
+        "gui": true,
+        "rom_size": "CVBI",
+        "rom_arch": "X86_64",
+        "rom_kernel": "linux",
+        "rom_extra": "",
+        "finalromfilename": "",
+        "desc": "Damn Small Linux is a lightweight Linux distribution designed to provide a useful desktop with minimal resource requirements. Explore the Linux terminal, manage files, edit documents, and try a collection of compact desktop tools. A practical introduction to classic Linux and low-resource computing.",
+        "file_size": "50.0 MiB",
+        "creator": "tokaevUser",
+        "verified": true,
+        "vecid": "damn-small-linux-cvbi",
+        "id": ""
+    }
+]

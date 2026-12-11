@@ -29,6 +29,7 @@
         android:title="@string/vectras_website" />
     <item
         android:id="@+id/navigation_item_donate"
+        android:visible="false"
         android:icon="@drawable/patreon_outline_225"
         android:title="@string/patreon"/>
     <item
@@ -41,6 +42,7 @@
         android:title="@string/qemu_documentation"/>
     <item
         android:id="@+id/navigation_item_try_play_store_version"
+        android:visible="false"
         android:icon="@drawable/play_arrow_24px"
         android:title="@string/try_play_store_version"/>
     <item

@@ -299,6 +299,10 @@ public class RomInfo extends AppCompatActivity {
             case "i386" -> getString(R.string.i386_qemu);
             case "ARM64" -> getString(R.string.arm64_qemu);
             case "PPC" -> getString(R.string.powerpc_qemu);
+            case "ARM" -> getString(R.string.arm_qemu);
+            case "PPC64" -> getString(R.string.ppc64_qemu);
+            case "SPARC" -> getString(R.string.sparc_qemu);
+            case "SPARC64" -> getString(R.string.sparc64_qemu);
             default -> getString(R.string.unknow);
         };
     }

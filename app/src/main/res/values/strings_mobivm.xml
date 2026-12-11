@@ -1,0 +1,79 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Strings added by MobiVM (features ported from Limbo PC Emulator and MobiVM branding). -->
+<resources>
+    <!-- About -->
+    <string name="mobivm_based_on">Based on Vectras VM (GPL-2.0). Tap to see the original project.</string>
+
+    <!-- Extra architectures (from Limbo) -->
+    <string name="limbo_architectures">More architectures (from Limbo)</string>
+    <string name="arm_qemu" translatable="false">ARM (32-bit)</string>
+    <string name="ppc64_qemu" translatable="false">PowerPC 64</string>
+    <string name="sparc_qemu" translatable="false">SPARC</string>
+    <string name="sparc64_qemu" translatable="false">SPARC64</string>
+    <string name="note_for_selecting_arm">Generic virt machine, Raspberry Pi 2 and Versatile boards. For 32-bit ARM Linux.</string>
+    <string name="note_for_selecting_ppc64">IBM pSeries (POWER) and Power Mac G5. For 64-bit PowerPC Linux and BSD.</string>
+    <string name="note_for_selecting_sparc">Sun SPARCstation (sun4m). For old Solaris, NetBSD, OpenBSD and Linux.</string>
+    <string name="note_for_selecting_sparc64">Sun Ultra (sun4u). For 64-bit SPARC Linux and BSD.</string>
+
+    <string name="extra_arch_install_title">Install extra emulators?</string>
+    <string name="extra_arch_install_content">This architecture needs emulators that aren\'t installed yet (ARM 32-bit, PowerPC 64, SPARC and SPARC64). They\'ll be downloaded from the Alpine Linux package mirror, roughly 20–40 MB.</string>
+    <string name="extra_arch_install_button">Install</string>
+    <string name="extra_arch_installing">Installing emulators…</string>
+    <string name="extra_arch_install_done">Extra emulators installed.</string>
+    <string name="extra_arch_install_failed">Couldn\'t install the extra emulators. Check your internet connection and try again.</string>
+    <string name="extra_arch_needs_setup">Finish the QEMU setup first, then try again.</string>
+
+    <!-- Linux kernel boot (from Limbo) -->
+    <string name="linux_kernel_boot">Linux kernel boot (from Limbo)</string>
+    <string name="kernel_boot_hint">Optional. Boots a Linux kernel directly, without a bootloader. Leave empty to boot from the disks.</string>
+    <string name="kernel_image">Kernel (bzImage, zImage, vmlinuz)</string>
+    <string name="initrd_image">Initial ramdisk (initrd)</string>
+    <string name="kernel_cmdline">Kernel command line (-append)</string>
+    <string name="dtb_file">Device tree (DTB, ARM only)</string>
+
+    <!-- Port forwarding (from Limbo) -->
+    <string name="port_forwarding">Port forwarding (from Limbo)</string>
+    <string name="port_forwarding_hint">Example: 2222:22, 8080:80, udp:5353:53. Phone port first, then the virtual machine port.</string>
+
+    <!-- More disks (from Limbo) -->
+    <string name="more_hard_disks">More hard disks (from Limbo)</string>
+    <string name="hard_disk_3">Hard disk 3</string>
+    <string name="hard_disk_4">Hard disk 4</string>
+
+    <!-- Board options (from Limbo) -->
+    <string name="disable_acpi">Disable ACPI (from Limbo)</string>
+    <string name="disable_hpet">Disable HPET timer (from Limbo)</string>
+
+    <!-- Machine names -->
+    <string name="m_arm_virt" translatable="false">Generic ARM virt (recommended)</string>
+    <string name="m_versatilepb" translatable="false">ARM Versatile PB (ARM926)</string>
+    <string name="m_vexpress_a9" translatable="false">ARM Versatile Express A9</string>
+    <string name="m_vexpress_a15" translatable="false">ARM Versatile Express A15</string>
+    <string name="m_raspi2b" translatable="false">Raspberry Pi 2B</string>
+    <string name="m_pseries" translatable="false">IBM pSeries (POWER)</string>
+    <string name="m_mac99_g5" translatable="false">Power Mac G5 (Mac99)</string>
+    <string name="m_ss5" translatable="false">SPARCstation 5 (max 256 MB RAM)</string>
+    <string name="m_ss10" translatable="false">SPARCstation 10</string>
+    <string name="m_ss20" translatable="false">SPARCstation 20</string>
+    <string name="m_ss600mp" translatable="false">SPARCserver 600MP</string>
+    <string name="m_sparc_lx" translatable="false">SPARCstation LX</string>
+    <string name="m_sparc_classic" translatable="false">SPARCclassic</string>
+    <string name="m_sun4u" translatable="false">Sun Ultra 5/10 (sun4u)</string>
+
+    <!-- CPU names -->
+    <string name="cpu_arm1176" translatable="false">ARM1176 (Raspberry Pi 1)</string>
+    <string name="cpu_arm926" translatable="false">ARM926 (Versatile)</string>
+    <string name="cpu_power10" translatable="false">POWER10</string>
+    <string name="cpu_power9" translatable="false">POWER9</string>
+    <string name="cpu_power8" translatable="false">POWER8</string>
+    <string name="cpu_ppc970" translatable="false">PowerPC 970 (G5)</string>
+    <string name="cpu_mb86904" translatable="false">Fujitsu MB86904 (SPARCstation 5)</string>
+    <string name="cpu_supersparc2" translatable="false">TI SuperSPARC II</string>
+    <string name="cpu_microsparc1" translatable="false">TI MicroSPARC I</string>
+    <string name="cpu_ultrasparc2i" translatable="false">TI UltraSPARC IIi</string>
+    <string name="cpu_ultrasparc3" translatable="false">Sun UltraSPARC III</string>
+    <string name="cpu_ultrasparc4" translatable="false">Sun UltraSPARC IV</string>
+
+    <!-- Graphics -->
+    <string name="virtio_gpu_pci" translatable="false">Virtio GPU (PCI)</string>
+</resources>

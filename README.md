@@ -1,214 +1,104 @@
-<div align="center">
-  <img src="resources/vectrasvm.png" alt="Vectras VM Community logo" width="128" />
-<p align="center">
-  <a href="https://trendshift.io/repositories/12183" target="_blank"><img src="https://trendshift.io/api/badge/repositories/12183" alt="xoureldeen%2FVectras-VM-Android | Trendshift" style="width: 250px; height: 55px;" width="250" height="55"/></a>
-</p>
-  <a href="https://trendshift.io/repositories/12183?utm_source=trendshift-badge&amp;utm_medium=badge&amp;utm_campaign=badge-trendshift-12183" target="_blank" rel="noopener noreferrer"><img src="https://trendshift.io/api/badge/trendshift/repositories/12183/daily?language=Java" alt="xoureldeen%2FVectras-VM-Android | Trendshift" width="250" height="55"/></a>
-</div>
+# MobiVM
 
-# 🪴 Vectras VM Github
+Run computer operating systems on your Android phone. MobiVM is a QEMU virtual machine app based on [Vectras VM](https://github.com/xoureldeen/Vectras-VM-Android), with the extra hardware options of [Limbo PC Emulator](https://github.com/limboemu/limbo) added on top.
 
-### 🌱 Community Version for Android
-
-[![Latest release](https://img.shields.io/github/v/release/xoureldeen/Vectras-VM-Android)](https://github.com/xoureldeen/Vectras-VM-Android/releases)
-[![Total downloads](https://img.shields.io/github/downloads/xoureldeen/Vectras-VM-Android/total?cacheSeconds=3600)](https://github.com/xoureldeen/Vectras-VM-Android/releases)
-[![Android](https://img.shields.io/badge/Android-6.0%2B-3DDC84?logo=android&logoColor=white)](#-device-compatibility)
 [![License: GPL v2](https://img.shields.io/badge/License-GPL_v2-blue.svg)](LICENSE)
-[![Telegram](https://img.shields.io/badge/Telegram-2CA5E0?logo=telegram&logoColor=white)](https://t.me/vectras_os)
-[![Ceasefire Now](https://badge.techforpalestine.org/default)](https://techforpalestine.org/learn-more)
 
-Vectras VM is a QEMU-based virtual machine app for Android. Create and manage virtual machines, import prepared ROM packages, and experiment with guest operating systems from your phone or tablet.
+## Download
 
-**This is the original Vectras VM repository**, home of the open-source GitHub Community Version. The [Play Store edition](#-play-store-edition) is a separate product with a different runtime and a simplified experience.
+Get the latest APK from [Releases](https://github.com/nguyentuyetftu-eng/MobiVM/releases/latest).
 
-## 📑 Contents
-
-- [Features](#-features)
-- [Device compatibility](#-device-compatibility)
-- [Installation](#-installation)
-- [First-time setup](#-first-time-setup)
-- [ROMs and software](#-roms-and-software)
-- [Online resources](#-online-resources)
-- [Play Store edition](#-play-store-edition)
-- [Build from source](#-build-from-source)
-- [Community and contributions](#-community-and-contributions)
-- [License and policies](#-license-and-policies)
-- [Acknowledgements](#-acknowledgements)
-
-## ✨ Features
-
-- Create and configure QEMU virtual machines, including their memory, storage, and boot media.
-- Import and export `.cvbi` ROM packages, or use your own disk images and installation media.
-- Browse the ROM Store and Software Store for downloadable content.
-- Use the bundled bootstrap and Alpine Linux environment through PROOT, with an integrated terminal.
-- Choose an online QEMU package or supply a compatible local archive when available.
-- Use supported graphics options, including 3dfx with a suitable QEMU build and guest configuration.
-
-The QEMU version depends on the package you install; it is not fixed by the APK version.
-
-## 📱 Device Compatibility
-
-Works fine on devices manufactured in 2021 or later and devices equipped with Snapdragon 855 CPU or better. You can try running Vectras VM on unsupported devices, but we cannot guarantee stability or support. Here are the devices tested:
-
-| Brands       | Compatibility status |
-| ------------ | -------------------- |
-| Samsung      | ⭐⭐⭐⭐⭐         |
-| Google Pixel | ⭐⭐⭐⭐⭐         |
-| Xiaomi       | ⭐⭐⭐⭐⭐         |
-| Redmi        | ⭐⭐⭐⭐⭐         |
-| Poco         | ⭐⭐⭐⭐⭐         |
-| ZTE          | ⭐⭐⭐⭐           |
-| RedMagic     | ⭐⭐⭐⭐           |
-| Oppo         | ⭐⭐⭐              |
-| Realme       | ⭐⭐⭐              |
-| OnePlus      | ⭐⭐                |
-| vivo         | ⭐⭐                |
-| IQOO         | ⭐⭐                |
-| Huawei       | ⭐                   |
-| Honor        | ⭐                   |
-
-### ⚡ Minimum System Requirements
-- Android 6.0 and up.
-- 3GB RAM (1GB of free RAM).
-- A good processor.
-
-### 💡 Recommended System Requirements
-- Android 8.1 and up.
-- 8GB RAM (3GB of free RAM).
-- CPU and Android OS support 64-bit.
-- Snapdragon 855 CPU or better.
-- Integrated or removable cooling system (if running operating systems from 2010 to present).
-> [!TIP]
-> If the OS you are trying to emulate crashes, try using an older version.
-
-## 📥 Installation
-
-Download a Community Version APK from the [GitHub Releases page](https://github.com/xoureldeen/Vectras-VM-Android/releases).
-
-1. Choose the APK matching your Android device's CPU architecture, or choose `universal` if you are unsure.
-2. Allow installation from the app you use to open the APK when Android asks.
-3. Install Vectras VM and open it to complete the first-time setup below.
-
-Release filenames follow this pattern: `vectras-vm-github-<architecture>-<versionCode>.apk`.
-
-| APK architecture | Package |
+| File | For |
 | --- | --- |
-| Universal | `vectras-vm-github-universal-<versionCode>.apk` |
-| ARM64 | `vectras-vm-github-arm64-v8a-<versionCode>.apk` |
-| ARM 32-bit | `vectras-vm-github-armeabi-v7a-<versionCode>.apk` |
-| x86 | `vectras-vm-github-x86-<versionCode>.apk` |
-| x86-64 | `vectras-vm-github-x86_64-<versionCode>.apk` |
+| `MobiVM-arm64-v8a-*.apk` | Almost every phone from the last several years |
+| `MobiVM-armeabi-v7a-*.apk` | Older 32-bit phones |
+| `MobiVM-x86_64-*.apk`, `MobiVM-x86-*.apk` | Chromebooks and Android emulators |
+| `MobiVM-universal-*.apk` | Any device (largest download) |
 
-`versionCode` is the numeric build identifier, not the dotted app version. The APK architecture describes your Android device, not the architecture of the guest operating system you want to run.
+Android 6.0 or newer is required. A fast 64-bit phone with 8 GB of RAM is recommended.
 
-An alternative download listing is available on [OpenAPK](https://www.openapk.net/vectras-vm/com.vectras.vm/). Use GitHub Releases as the reference for this repository's builds and release notes.
+## What it can run
 
-## 🚀 First-time setup
-
-The Community Version uses the bootstrap and Alpine Linux environment bundled in the APK. The app extracts this environment during setup, then installs QEMU using the path for your device architecture.
-
-**Our official 3dfx-patched QEMU builds are currently available only for ARM64 (`arm64-v8a`) and x86_64.** ARMv7 (`armeabi-v7a`) and 32-bit x86 use standard official QEMU packages from Alpine, without the 3dfx modification, when their archive links in `setupfiles.json` are empty.
-
-When prompted, choose one of the two QEMU setup options:
-
-- **Online QEMU:** fetch the download configuration from the bucket repository and download the package specified for your device architecture. An internet connection and an available package link are required.
-- **Select QEMU:** choose a compatible QEMU `.tar.gz` archive already saved on your device, for example in Downloads. Use a package intended for your device architecture and the bundled Alpine environment.
-
-Allow extraction and setup to finish before starting a virtual machine. Keep enough free storage for the extracted environment, the QEMU package, and your guest disks.
-
-## 💿 ROMs and software
-
-The **ROM Store** provides a catalog of prepared ROM packages. You can also import a `.cvbi` file that you have downloaded or exported yourself.
-
-For a custom virtual machine, supply your own disk image or installation media and configure the guest architecture, memory, drives, and boot settings. The **Software Store** provides additional downloadable media and tools; attach installation ISOs as CD/DVD media in the virtual machine configuration when appropriate.
-
-Back up important guest disks and exported packages before changing their configuration or replacing files. Only download and use operating systems and software that you are authorized to use; a store listing does not grant a license to third-party content.
-
-## 🌐 Online resources
-
-The app's update, ROM Store, Software Store, and QEMU setup metadata are maintained in [`vectras-vm-bucket/web/data`](https://github.com/xoureldeen/vectras-vm-bucket/tree/main/web/data).
-
-| Metadata file | Purpose |
+| Architecture | Examples |
 | --- | --- |
-| [`setupfiles.json`](https://github.com/xoureldeen/vectras-vm-bucket/blob/main/web/data/setupfiles.json) | QEMU package download configuration |
-| [`vroms-store.json`](https://github.com/xoureldeen/vectras-vm-bucket/blob/main/web/data/vroms-store.json) | ROM Store catalog |
-| [`software-store.json`](https://github.com/xoureldeen/vectras-vm-bucket/blob/main/web/data/software-store.json) | Software Store catalog |
-| [`UpdateConfig.json`](https://github.com/xoureldeen/vectras-vm-bucket/blob/main/web/data/UpdateConfig.json) | App update metadata, when published |
+| x86-64 and i386 (PC) | Windows XP/7/10, Linux, ReactOS, FreeDOS, and **Android-x86 / Bliss OS** (a phone OS running on PC hardware) |
+| ARM64 | Linux for ARM, postmarketOS (a phone OS) |
+| PowerPC | Mac OS 9, Mac OS X Tiger/Leopard |
+| **ARM 32-bit** (from Limbo) | Raspberry Pi 2, Versatile and Express boards, generic ARM Linux |
+| **PowerPC 64** (from Limbo) | IBM pSeries, Power Mac G5, PowerPC Linux and BSD |
+| **SPARC / SPARC64** (from Limbo) | Sun SPARCstation and Ultra: old Solaris, NetBSD, OpenBSD, Linux |
 
-The app reads these JSON files through GitHub's raw-content URLs. Downloadable archives and disk images are separate assets linked from the JSON, including files hosted in GitHub Releases. Updating a catalog does not require embedding its download files in this source repository.
+**iOS is not supported.** QEMU can't run iOS on an Android phone. The research projects that boot old iOS versions in QEMU only run on desktop computers and need Apple firmware files.
 
-## 🛒 Play Store edition
+Only download and run operating systems you're licensed to use. MobiVM doesn't include any operating system.
 
-The **Play Store edition is a separate, paid, simplified ui version** of Vectras VM. It runs **QEMU 10 natively on Android** with Spice Client instead of legacy vnc, rather than using the PROOT-based runtime of the GitHub Community Version.
+## Features
 
-This repository and its installation instructions cover the **Community Version**. The two editions have different runtimes and setup flows; their features and requirements should not be assumed to be identical.
+From Vectras VM:
 
-[![Get it on Google Play](https://img.shields.io/badge/Google_Play-Paid_Edition-414141?logo=googleplay&logoColor=white)](https://play.google.com/store/apps/details?id=com.vectrasllc.vm)
+- Create, edit, clone, import and export virtual machines (`.cvbi` packages)
+- Machine, CPU, cores, memory, graphics card, network card, sound card, mouse and keyboard options
+- Two hard disks, two CD-ROM drives, two floppy drives and a shared folder
+- BIOS or UEFI firmware, boot order and boot menu
+- Snapshots (save and restore a running machine)
+- Change or eject CDs while the machine runs
+- Built-in VNC display, external VNC, SPICE and X11 (Termux:X11) display modes, with 3dfx and GPU acceleration options
+- ROM Store and Software Store, a terminal, a QEMU monitor, and disk image tools
 
-## 🔧 Build from source
+Added in MobiVM (from Limbo PC Emulator):
 
-### 📋 Requirements
+- ARM 32-bit, PowerPC 64, SPARC and SPARC64 emulation. These emulators install on first use, about 20–40 MB.
+- Linux kernel boot: kernel, initrd, kernel command line and device tree fields
+- Port forwarding for the virtual network, for example `2222:22` to reach SSH inside the machine
+- Hard disks 3 and 4
+- Disable ACPI and disable HPET switches for PC machines
+- English and Vietnamese app text, plus the other languages from Vectras VM
 
-- Android Studio with Gradle JDK set to **Java 21**.
-- Android SDK Platform **37** and Build Tools **36.1.0**.
-- Android NDK **27.3.13750724** and CMake **3.22.1**.
-- The repository's Gradle wrapper; it currently selects **Gradle 9.6.1**.
+## How to use
 
-### 🧩 Android Studio
+1. Install the APK and open MobiVM. The first launch sets up QEMU and needs an internet connection.
+2. Tap **+** and choose an architecture. For Windows or Android-x86, pick **x86-64**.
+3. Give the machine a name, then choose a disk image or create a new one, and add an installation ISO as the CD-ROM.
+4. Tap the machine to start it. The screen opens in the built-in VNC viewer.
 
-1. Clone this repository and open its root directory in Android Studio.
-2. Install the required SDK components and select Java 21 as the Gradle JDK.
-3. Sync the project with Gradle.
-4. Run `:app:assembleRelease` from the Gradle tool window's **Execute Gradle Task** action. For a debug build, run `:app:assembleDebug` instead.
+Tips:
 
-Release builds produce a universal APK and the four architecture-specific APKs listed above in `app/build/outputs/apk/release/`. The universal debug APK is named `app-debug.apk` and is written to `app/build/outputs/apk/debug/`.
+- If a machine closes by itself ("signal 9") on Android 12 or later, Android is stopping background processes. On Android 14 and later, turn on **Developer options → Disable child process restrictions**. On Android 12–13, run `adb shell "/system/bin/device_config put activity_manager max_phantom_processes 2147483647"` from a computer.
+- Machines run fastest with the 64-bit APK on a recent phone. Older operating systems run much better than new ones.
+- To boot a Linux kernel directly, open **Firmware** in the machine's settings and fill in the kernel fields.
+- On a Raspberry Pi or Versatile Express machine, the main disk is attached as the SD card.
 
-### 💻 Command line
+## Build
 
-With Java 21 configured in your environment, use the wrapper from the repository root:
+Every push to `main` builds the APKs with GitHub Actions and publishes them as a release.
 
-```powershell
-# Windows
-.\gradlew.bat :app:assembleRelease
-```
+The build is signed with the key in two repository secrets (**Settings → Secrets and variables → Actions**):
 
-```sh
-# Linux / macOS
-./gradlew :app:assembleRelease
-```
+- `MOBIVM_KEYSTORE_B64`: the base64 text of `mobivm.jks`
+- `MOBIVM_KEYSTORE_PASSWORD`: its password
 
-When distributing your own builds, configure your own release signing key and keep its credentials private. Preserve the project's license notices and the licenses of bundled components.
+Without them, the workflow signs with a temporary key, and that APK can't be updated in place by a later build. Never commit the keystore to this repository.
 
-## 🤝 Community and contributions
+To build locally, use Android Studio with JDK 21, put `mobivm.jks` in the project root and set `MOBIVM_STORE_PASSWORD` and `MOBIVM_KEY_PASSWORD`, then run `./gradlew assembleRelease`.
 
-- [Report a bug or request a feature](https://github.com/xoureldeen/Vectras-VM-Android/issues).
-- [Join the Telegram discussion](https://t.me/vectras_chat).
-- [Follow the Telegram channel](https://t.me/vectras_os).
-- [Join the Discord community](https://discord.gg/t8TACrKSk7).
+## Online files
 
-Bug reports are most useful when they include the app version, device model, Android version, APK architecture, installed QEMU version, relevant VM settings, and steps to reproduce the issue. Remove personal information from logs before sharing them.
+The app reads these files from this repository at runtime, so they can be changed without a new APK:
 
-Contributions to the app belong in this repository. Catalog and downloadable-content configuration changes belong in the [bucket repository](https://github.com/xoureldeen/vectras-vm-bucket).
+- `web/data/setupfiles.json`: where the QEMU environment is downloaded from (currently the Vectras VM project's public releases)
+- `web/data/UpdateConfig.json`: the latest MobiVM version. Raise `versionCode` here after publishing a newer APK to show an update prompt.
+- `web/data/vroms-store.json` and `web/data/software-store.json`: the ROM Store and Software Store lists
 
-## 📜 License and policies
+## License and credits
 
-Vectras VM is distributed under the [GNU General Public License v2](LICENSE). Third-party components and guest software remain subject to their own licenses.
+MobiVM is free software under the [GNU General Public License v2](LICENSE). It's a modified version of Vectras VM by xoureldeen, AnBui2004 and the Vectras contributors. If you share the APK, you must also make this source code available.
 
-Read the [Terms of Service](TERMSOFSERVICE.md) and [Privacy Policy](PRIVACYANDPOLICY.md). Both documents are also accessible from the app's About screen.
+MobiVM also builds on the work of:
 
-## 💖 Acknowledgements
+- [Vectras VM](https://github.com/xoureldeen/Vectras-VM-Android) (GPL-2.0)
+- [Limbo PC Emulator](https://github.com/limboemu/limbo) (feature ideas, GPL-2.0)
+- [QEMU](https://www.qemu.org/), [Alpine Linux](https://www.alpinelinux.org/), [PRoot](https://proot-me.github.io/), [Termux](https://github.com/termux)
+- [QEMU 3dfx patches](https://github.com/kjliew/qemu-3dfx), [Mesa for Android Container](https://github.com/lfdevs/mesa-for-android-container)
+- [Glide](https://github.com/bumptech/glide), [Gson](https://github.com/google/gson), [OkHttp](https://github.com/square/okhttp), [ZoomImageView](https://github.com/k1slay/ZoomImageView)
 
-Special thanks to **AnbBui2004** for his code contributions and for the time he spent maintaining the GitHub Community Version of Vectras VM. His work and maintenance efforts are appreciated as part of this project's history.
-
-Thanks also to the projects and contributors whose work makes Vectras VM possible:
-
-- [QEMU](https://github.com/qemu/qemu)
-- [QEMU 3dfx patches](https://github.com/kjliew/qemu-3dfx)
-- [Alpine Linux](https://www.alpinelinux.org/)
-- [PROOT](https://proot-me.github.io/)
-- [Termux](https://github.com/termux)
-- [Mesa for Android Container](https://github.com/lfdevs/mesa-for-android-container)
-- [Glide](https://github.com/bumptech/glide)
-- [Gson](https://github.com/google/gson)
-- [OkHttp](https://github.com/square/okhttp)
-- [ZoomImageView](https://github.com/k1slay/ZoomImageView)
+See also the [Terms of Service](TERMSOFSERVICE.md) and [Privacy Policy](PRIVACYANDPOLICY.md), which are also on the app's About screen.

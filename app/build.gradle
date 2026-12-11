@@ -8,11 +8,11 @@ android {
     compileSdk = 37
 
     defaultConfig {
-        applicationId "com.vectras.vm"
+        applicationId "com.mobivm.app"
         minSdk minApi
         targetSdk targetApi
-        versionCode 157
-        versionName "4.5.0"
+        versionCode 1
+        versionName "1.0.0"
         testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
         multiDexEnabled true
 
@@ -20,18 +20,20 @@ android {
         resValue "integer", "app_version_code", versionCode.toString()
     }
 
+    // MobiVM signing key. CI writes it from repository secrets (see .github/workflows/build.yml).
+    // Both build types use the same key so the Termux:X11 loader signature check matches.
     signingConfigs {
         debug {
-            storeFile file('../vectras.jks')
-            keyAlias 'vectras'
-            storePassword '856856'
-            keyPassword '856856'
+            storeFile file('../mobivm.jks')
+            keyAlias System.getenv('MOBIVM_KEY_ALIAS') ?: 'mobivm'
+            storePassword System.getenv('MOBIVM_STORE_PASSWORD') ?: 'mobivm-dev'
+            keyPassword System.getenv('MOBIVM_KEY_PASSWORD') ?: 'mobivm-dev'
         }
         release {
-            storeFile file('../vectras.jks')
-            keyAlias 'vectras'
-            storePassword '856856'
-            keyPassword '856856'
+            storeFile file('../mobivm.jks')
+            keyAlias System.getenv('MOBIVM_KEY_ALIAS') ?: 'mobivm'
+            storePassword System.getenv('MOBIVM_STORE_PASSWORD') ?: 'mobivm-dev'
+            keyPassword System.getenv('MOBIVM_KEY_PASSWORD') ?: 'mobivm-dev'
         }
     }
 
@@ -100,7 +102,7 @@ androidComponents {
             if (variant.buildType == 'release') {
                 def abiName = abiFilter?.identifier ?: 'universal'
                 output.outputFileName.set(output.versionCode.map { code ->
-                    "vectras-vm-github-${abiName}-${code}.apk".toString()
+                    "MobiVM-${abiName}-${code}.apk".toString()
                 })
             } else if (variant.buildType == 'debug') {
                 // ABI splits are configured globally; keep debug as one universal APK.

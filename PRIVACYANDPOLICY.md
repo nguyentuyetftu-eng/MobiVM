@@ -1,15 +1,17 @@
-# Vectras VM — Privacy Policy
+# MobiVM — Privacy Policy
 
-Last updated: October 8, 2026
+Last updated: December 9, 2026
+
+MobiVM is a modified version (fork) of Vectras VM by xoureldeen and contributors (https://github.com/xoureldeen/Vectras-VM-Android), distributed under the GNU General Public License, version 2.
 
 ## 1. Scope and contact
 
-This policy describes the current maintained Android build of Vectras VM available through https://github.com/xoureldeen/Vectras-VM-Android. It covers the app's own behavior, not independent forks, software running inside a guest operating system, external websites, or services you choose to use.
+This policy describes the current maintained Android build of MobiVM available through https://github.com/nguyentuyetftu-eng/MobiVM. It covers the app's own behavior, not independent forks, software running inside a guest operating system, external websites, or services you choose to use.
 
-Project-maintainer contact: noureldeenelsayed1212@gmail.com
-Download-metadata repository: https://github.com/xoureldeen/vectras-vm-bucket
+Project contact: open an issue at https://github.com/nguyentuyetftu-eng/MobiVM/issues
+Download metadata: https://github.com/nguyentuyetftu-eng/MobiVM/tree/main/web/data (QEMU archives and store packages are downloaded from the Vectras VM project's public GitHub releases)
 
-This build does not require a Vectras account and does not implement a first-party cloud account, virtual-disk synchronization service, Firebase Analytics, Firebase Cloud Messaging, Firebase Crashlytics, advertising SDK, or likes/view-count service. This does not mean the app is entirely offline: the network features described below contact external providers.
+This build does not require a MobiVM account and does not implement a first-party cloud account, virtual-disk synchronization service, Firebase Analytics, Firebase Cloud Messaging, Firebase Crashlytics, advertising SDK, or likes/view-count service. This does not mean the app is entirely offline: the network features described below contact external providers.
 
 ## 2. Information processed on your device
 
@@ -43,7 +45,7 @@ Third-party providers determine how their own request records are used and retai
 
 ## 4. Information you choose to share
 
-The About contact action opens an email draft through an email application you select. The draft includes the device brand in its subject and the device model in its body. The maintainer receives your email address, message, and any attachments only if you send them. Your email provider processes the message under its own policies.
+The About contact action opens the MobiVM issue tracker on GitHub in your browser. Nothing is sent unless you write and submit an issue yourself, and GitHub processes it under its own policies.
 
 You can also copy logs, export or share VM packages and files, or publish information through services such as GitHub. Public issues and comments may be visible to anyone. Review and remove secrets, account details, personal file paths, and unrelated information before sharing. Support messages are used to understand and respond to the request you submit; do not assume that deleting local app data deletes an email or public post.
 
@@ -65,7 +67,7 @@ You can delete files through the application's available file-management feature
 
 Android backup is enabled in the current manifest. Eligible app data may be backed up or transferred by Android or a device-vendor service according to your device settings and the applicable platform rules. The project does not operate that backup service or control its retention. Review your device's backup and account settings; see https://developer.android.com/identity/data/autobackup for platform information.
 
-There is no in-app account-deletion workflow because this build has no Vectras account system. To ask about a support message you sent, contact the maintainer using the address above. Third-party request logs, public posts, and backup copies are managed by their respective providers, not by uninstalling this app.
+There is no in-app account-deletion workflow because this build has no MobiVM account system. To ask about a support message you sent, open an issue on the MobiVM GitHub repository. Third-party request logs, public posts, and backup copies are managed by their respective providers, not by uninstalling this app.
 
 ## 7. Security and your choices
 
@@ -75,7 +77,7 @@ Use trusted files, keep independent backups, protect your Android device, avoid 
 
 ## 8. Privacy requests and younger users
 
-Depending on applicable law and the information involved, you may have rights to request access, correction, deletion, restriction, portability, or to object to processing, and to contact a relevant supervisory authority. Send requests about information you supplied to the maintainer to the contact address above. The maintainer cannot access or delete files stored only on your device, or directly control records held by independent providers. Do not send identification documents unless they are necessary and specifically requested for a legitimate purpose.
+Depending on applicable law and the information involved, you may have rights to request access, correction, deletion, restriction, portability, or to object to processing, and to contact a relevant supervisory authority. Send requests about information you supplied to the maintainer through the MobiVM issue tracker. The maintainer cannot access or delete files stored only on your device, or directly control records held by independent providers. Do not send identification documents unless they are necessary and specifically requested for a legitimate purpose.
 
 The app has no age-verification or child-account system. If a younger user contacts the maintainer, they should avoid sharing unnecessary personal information and involve a parent or guardian where appropriate. If you believe a child's personal information was included in a support request or public project post, contact the maintainer to discuss removal; third-party copies may require separate requests.
 

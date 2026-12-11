@@ -19,18 +19,25 @@ public class AppConfig {
     public static int vectrasVersionCode;
     public static final int standardSetupVersion = 922202607;
     public static final int coreSetupVersion = 0;
-    public static String vectrasWebsite = "https://getvectras.com/";
-    public static String vectrasWebsiteRaw = "https://raw.githubusercontent.com/xoureldeen/vectras-vm-bucket/main/web/";
+    // MobiVM: every online resource points at the MobiVM GitHub repository.
+    public static final String mobivmOwner = "nguyentuyetftu-eng";
+    public static final String mobivmRepoName = "MobiVM";
+    public static String vectrasWebsite = "https://github.com/" + mobivmOwner + "/" + mobivmRepoName;
+    public static String vectrasWebsiteRaw = "https://raw.githubusercontent.com/" + mobivmOwner + "/" + mobivmRepoName + "/main/web/";
     public static String bootstrapfileslink = vectrasWebsiteRaw + "data/setupfiles.json";
-    public static String vectrasHelp = vectrasWebsite + "how.html";
-    public static String community = vectrasWebsite + "community.html";
+    public static String vectrasHelp = vectrasWebsite + "#how-to-use";
+    public static String community = vectrasWebsite + "/issues";
     public static String vectrasRaw = vectrasWebsiteRaw + "data/";
-    public static String vectrasLicense = vectrasRaw + "LICENSE.md";
-    public static String vectrasSourceRaw = "https://raw.githubusercontent.com/xoureldeen/Vectras-VM-Android/master/";
+    public static String vectrasLicense = vectrasWebsite + "/blob/main/LICENSE";
+    public static String vectrasSourceRaw = "https://raw.githubusercontent.com/" + mobivmOwner + "/" + mobivmRepoName + "/main/";
     public static String vectrasPrivacy = vectrasSourceRaw + "PRIVACYANDPOLICY.md";
     public static String vectrasTerms = vectrasSourceRaw + "TERMSOFSERVICE.md";
     public static String vectrasInfo = vectrasRaw + "info.md";
-    public static String vectrasRepo = "https://github.com/xoureldeen/Vectras-VM-Android";
+    public static String vectrasRepo = vectrasWebsite;
+    public static String mobivmIssues = vectrasWebsite + "/issues";
+    public static String mobivmReleases = vectrasWebsite + "/releases";
+    // MobiVM is based on Vectras VM (GPL-2.0). Credit the original project.
+    public static String upstreamRepo = "https://github.com/xoureldeen/Vectras-VM-Android";
     public static String updateJson = vectrasRaw + "UpdateConfig.json";
     public static String romStoreJson = vectrasRaw + "vroms-store.json";
     public static String softwareStoreJson = vectrasRaw + "software-store.json";
@@ -60,7 +67,7 @@ public class AppConfig {
     }
     public static String internalDataDirPath = "/data/data/com.vectras.vm/files/";
     public static String basefiledir = "";
-    public static String maindirpath = "/sdcard/Documents/VectrasVM/";
+    public static String maindirpath = "/sdcard/Documents/MobiVM/";
     public static String recyclebin = maindirpath + "RecycleBin/";
     //public static String basefiledir = datadirpath(SplashActivity.activity) + "/.qemu/";
     //public static String maindirpath = FileUtils.getExternalFilesDirectory(SplashActivity.activity).getPath() + "/";
@@ -108,9 +115,9 @@ public class AppConfig {
 
     public static String temporaryLastedTerminalOutput = "";
 
-    public static String telegramLink = "https://t.me/vectras_os";
+    public static String telegramLink = mobivmIssues;
 
-    public static String patreonLink = "https://www.patreon.com/VectrasTeam";
+    public static String patreonLink = vectrasWebsite;
 
     public static String virtIOWinUrl = "https://fedorapeople.org/groups/virt/virtio-win/direct-downloads/archive-virtio/virtio-win-0.1.285-1/virtio-win.iso";
     public static String virtIOWinUrlMd5 = "9e650d0e7c6e017a91ca299c8f7ed766";
