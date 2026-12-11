@@ -28,7 +28,7 @@ public class ExtraArchInstaller {
     private static final String PACKAGES = "qemu-system-arm qemu-system-ppc64 qemu-system-sparc qemu-system-sparc64 "
             + "qemu-ppc-firmware qemu-hw-display-virtio-gpu qemu-hw-display-virtio-gpu-pci";
 
-    private static final String OK_MARKER = "MOBIVM_EXTRA_ARCH_OK";
+    private static final String OK_MARKER = "MOBIVM_EXTRA_ARCH_42_OK";
 
     private ExtraArchInstaller() {
     }
@@ -96,7 +96,8 @@ public class ExtraArchInstaller {
         StringBuilder check = new StringBuilder();
         for (String binary : BINARIES) check.append(binary).append(" --version >/dev/null && ");
 
-        String command = "apk update && apk add " + PACKAGES + " && " + check + "echo " + OK_MARKER;
+        // The marker is computed by the shell, so it only appears in the log if every step succeeded.
+        String command = "apk update && apk add " + PACKAGES + " && " + check + "echo MOBIVM_EXTRA_ARCH_$((40+2))_OK";
 
         Terminal2 terminal = new Terminal2(activity);
         terminal.execute(command, new Terminal2.Terminal2Callback() {
@@ -110,7 +111,7 @@ public class ExtraArchInstaller {
             public void onFinished(String cmd, String log, int status) {
                 activity.runOnUiThread(() -> {
                     dismiss(progressDialog);
-                    if (log != null && log.contains(OK_MARKER)) {
+                    if (status == terminal.SUCCESS && log != null && log.contains(OK_MARKER)) {
                         DialogUtils.oneDialog(activity,
                                 activity.getString(R.string.done),
                                 activity.getString(R.string.extra_arch_install_done),

@@ -521,7 +521,7 @@ public class MainActivity extends AppCompatActivity implements RomStoreFragment.
                     FileUtils.openFolder(this, AppConfig.maindirpath);
                 }
             } else if (id == R.id.navigation_item_donate) {
-                String tw = "https://www.patreon.com/VectrasTeam";
+                String tw = AppConfig.vectrasWebsite; // MobiVM: donation item is hidden
                 Intent w = new Intent(ACTION_VIEW);
                 w.setData(Uri.parse(tw));
                 startActivity(w);
