@@ -72,7 +72,7 @@ public class VmsFragment extends Fragment implements CallbackInterface.HomeCallT
                              Bundle savedInstanceState) {
         // Inflate the layout for this fragment
         binding = FragmentHomeVmsBinding.inflate(inflater, container, false);
-        spanCount = requireActivity().getResources().getConfiguration().orientation == Configuration.ORIENTATION_LANDSCAPE ? 3 : 2;
+        spanCount = requireActivity().getResources().getConfiguration().orientation == Configuration.ORIENTATION_LANDSCAPE ? 2 : 1; // MobiVM list layout
         return binding.getRoot();
     }
 
@@ -179,7 +179,7 @@ public class VmsFragment extends Fragment implements CallbackInterface.HomeCallT
 
     @Override
     public void configurationChanged(boolean isLandscape) {
-        spanCount = isLandscape ? 3 : 2;
+        spanCount = isLandscape ? 2 : 1; // MobiVM list layout
         binding.rvRomlist.setLayoutManager(new GridLayoutManager(getContext(), spanCount));
     }
 }

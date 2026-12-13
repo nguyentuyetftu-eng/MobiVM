@@ -133,6 +133,11 @@ public class MainActivity extends AppCompatActivity implements RomStoreFragment.
         bindingContent.searchbar.setEnabled(isReady);
     }
 
+    // MobiVM: the gradient header only belongs on the Home tab.
+    private void updateHomeHeader(int selectedItemId) {
+        bindingContent.hero.setVisibility(selectedItemId == R.id.item_home ? View.VISIBLE : View.GONE);
+    }
+
     @Override
     public void openRomStore() {
         bindingContent.bottomNavigation.setSelectedItemId(R.id.item_romstore);
@@ -223,6 +228,8 @@ public class MainActivity extends AppCompatActivity implements RomStoreFragment.
                 return true;
             }
 
+            updateHomeHeader(id);
+
             if (id == R.id.item_home) {
                 if (!vms.isAdded()) {
                     fragmentTransaction.add(bindingContent.containerView.getId(), vms, TAG_VMS_FRAGMENT);
@@ -292,6 +299,7 @@ public class MainActivity extends AppCompatActivity implements RomStoreFragment.
         });
 
         currentBottomBarSelectedItemId = bindingContent.bottomNavigation.getSelectedItemId();
+        updateHomeHeader(currentBottomBarSelectedItemId);
 
         getOnBackPressedDispatcher().addCallback(this, new OnBackPressedCallback(true) {
             @Override

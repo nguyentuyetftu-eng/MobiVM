@@ -276,7 +276,10 @@ public class StartVM {
                     }
                 }
                 // MobiVM: ARM boards take their main disk as an SD card (Raspberry Pi, Versatile Express) or SCSI disk.
-                if (isArmBoardWithSd(arch, machineValue)) {
+                if ("nvme".equals(vmConfigs.diskInterface) && !armBoard) {
+                    // NVMe has a built-in Windows driver, including Windows on ARM.
+                    hdd0 = "-drive file=" + shellQuote(img) + ",if=none,id=mobivmdisk0 -device nvme,serial=MOBIVM0,drive=mobivmdisk0";
+                } else if (isArmBoardWithSd(arch, machineValue)) {
                     hdd0 = "-drive if=sd,file=" + shellQuote(img);
                 } else if (armBoard) {
                     hdd0 = "-drive if=scsi,file=" + shellQuote(img);

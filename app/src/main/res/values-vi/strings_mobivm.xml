@@ -32,4 +32,21 @@
 
     <string name="disable_acpi">Tắt ACPI (từ Limbo)</string>
     <string name="disable_hpet">Tắt bộ định thời HPET (từ Limbo)</string>
+
+    <string name="windows_template">Mẫu Windows</string>
+    <string name="windows_template_note">Điền sẵn cấu hình phù hợp cho Windows XP, 7, 10 hoặc 11 chỉ với một lần chạm.</string>
+    <string name="windows_template_pick">Chọn phiên bản Windows</string>
+    <string name="windows_template_unavailable">Mẫu Windows dành cho máy x86-64, i386 và ARM64.</string>
+    <string name="windows_template_applied">Đã áp dụng cấu hình %1$s</string>
+    <string name="windows_template_license">MobiVM không kèm theo Windows. Hãy thêm tệp cài đặt (ISO) của bạn làm ổ CD-ROM, và bạn cần có giấy phép Windows hợp lệ.</string>
+    <string name="windows_template_get_iso">Tải ISO từ Microsoft</string>
+    <string name="windows_template_own_iso">Microsoft không còn cho tải phiên bản này, nên hãy dùng tệp ảnh đĩa cài đặt của bạn.</string>
+    <string name="win_xp_note">Đồ hoạ Cirrus, card mạng Realtek và Sound Blaster 16, Windows XP nhận được mà không cần cài thêm driver.</string>
+    <string name="win_7_note">Đồ hoạ VGA chuẩn, card mạng Intel và HD Audio, Windows 7 nhận được mà không cần cài thêm driver.</string>
+    <string name="win_10_note">Máy Q35 với 4 nhân và 3 GB RAM. Máy sẽ chạy chậm vì mọi lệnh đều được dịch trên điện thoại.</string>
+    <string name="win_11_note">Máy Q35 có UEFI, 4 nhân và 4 GB RAM. Trình cài đặt sẽ kiểm tra TPM 2.0 và Secure Boot mà trình giả lập này không có, nên có thể bạn cần bỏ qua các bước kiểm tra đó khi cài. Dùng được với mọi phiên bản Windows 11 bạn có, kể cả 21H2.</string>
+    <string name="win_arm_note">Máy ARM virt có UEFI, ổ NVMe và màn hình ramfb. Để có mạng, hãy thêm ISO Windows VirtIO Drivers (trong Cửa hàng phần mềm) làm ổ CD thứ hai và cài driver trong thư mục NetKVM\\w11\\ARM64.</string>
+    <string name="win10_arm_note">Microsoft không cung cấp ISO Windows 10 cho ARM, nên hãy dùng tệp cài đặt của bạn.</string>
+
+    <string name="mobivm_home_subtitle">Máy tính và điện thoại, chạy ngay trên điện thoại của bạn</string>
 </resources>

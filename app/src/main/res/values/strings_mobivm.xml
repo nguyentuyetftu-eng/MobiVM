@@ -76,4 +76,31 @@
 
     <!-- Graphics -->
     <string name="virtio_gpu_pci" translatable="false">Virtio GPU (PCI)</string>
+
+    <!-- Windows templates -->
+    <string name="windows_template">Windows template</string>
+    <string name="windows_template_note">Fill in the right settings for Windows XP, 7, 10 or 11 in one tap.</string>
+    <string name="windows_template_pick">Choose a Windows version</string>
+    <string name="windows_template_unavailable">Windows templates are for x86-64, i386 and ARM64 machines.</string>
+    <string name="windows_template_applied">%1$s settings applied</string>
+    <string name="windows_template_license">MobiVM doesn\'t include Windows. Add your own installation file (ISO) as the CD-ROM, and you\'ll need a valid Windows licence.</string>
+    <string name="windows_template_get_iso">Get the ISO from Microsoft</string>
+    <string name="windows_template_own_iso">Microsoft no longer offers this version for download, so use your own installation disc image.</string>
+    <string name="win_xp_note">Cirrus graphics, Realtek network and Sound Blaster 16, which Windows XP supports without extra drivers.</string>
+    <string name="win_7_note">Standard VGA, Intel network and HD Audio, which Windows 7 supports without extra drivers.</string>
+    <string name="win_10_note">Q35 machine with 4 cores and 3 GB of RAM. Expect it to be slow: every instruction is translated on your phone.</string>
+    <string name="win_11_note">Q35 machine with UEFI, 4 cores and 4 GB of RAM. Setup checks for TPM 2.0 and Secure Boot, which this emulator doesn\'t provide, so you may need to bypass those checks during setup. Works with any Windows 11 version you have, including 21H2.</string>
+    <string name="win_arm_note">ARM virt machine with UEFI, an NVMe disk and a ramfb display. For networking, add the Windows VirtIO Drivers ISO (in the Software Store) as a second CD and install the driver from NetKVM\\w11\\ARM64.</string>
+    <string name="win10_arm_note">Microsoft doesn\'t offer a Windows 10 on ARM ISO, so use your own installation file.</string>
+    <string name="ramfb_display" translatable="false">RAM framebuffer (ramfb)</string>
+    <string name="win_xp" translatable="false">Windows XP</string>
+    <string name="win_7" translatable="false">Windows 7</string>
+    <string name="win_10" translatable="false">Windows 10</string>
+    <string name="win_11" translatable="false">Windows 11</string>
+    <string name="win_10_arm" translatable="false">Windows 10 (ARM64)</string>
+    <string name="win_11_arm" translatable="false">Windows 11 (ARM64)</string>
+
+    <!-- New home look -->
+    <string name="mobivm_home_title" translatable="false">MobiVM</string>
+    <string name="mobivm_home_subtitle">Computers and phones, running on your phone</string>
 </resources>

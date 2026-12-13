@@ -128,6 +128,9 @@ public class DataMainRoms {
     public boolean disableAcpi;
     public boolean disableHpet;
 
+    // Main disk interface: "" = QEMU default for the machine, "nvme" = NVMe (Windows on ARM)
+    public String diskInterface = "";
+
     // Deprecated
 
     @Deprecated

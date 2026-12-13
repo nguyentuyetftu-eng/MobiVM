@@ -1099,7 +1099,8 @@ public class MainSettingsManager extends AppCompatActivity
 
     public static Boolean getDynamicColor(Context context) {
         SharedPreferences prefs = PreferenceManager.getDefaultSharedPreferences(context);
-        return prefs.getBoolean("dynamicColor", true);
+        // MobiVM: brand colours by default; wallpaper colours stay available in Settings > Theme.
+        return prefs.getBoolean("dynamicColor", false);
     }
 
     public static void setLikes(Context context, String value) {

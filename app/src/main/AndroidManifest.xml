@@ -171,7 +171,8 @@
         <activity
             android:name=".SplashActivity"
             android:configChanges="uiMode|orientation|screenSize|keyboardHidden|smallestScreenSize|screenLayout"
-            android:exported="true">
+            android:exported="true"
+            android:theme="@style/Theme.MobiVM.Splash">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
 

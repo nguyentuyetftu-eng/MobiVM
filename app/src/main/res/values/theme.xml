@@ -16,7 +16,58 @@
         <item name="checkboxStyle">@style/MyCheckBoxStyle</item>
 <!--        <item name="android:windowAnimationStyle">@style/ActivityAnimation</item>-->
         <item name="actionOverflowButtonStyle">@style/AppTheme.Toolbar.OverflowButton</item>
-        <item name="fontFamily">@font/googlesansflex</item>
+        <!-- MobiVM brand look: own colours (seed #0A6CD8 blue + cyan), Be Vietnam Pro, rounder shapes -->
+        <item name="fontFamily">@font/bevietnampro</item>
+        <item name="android:fontFamily">@font/bevietnampro</item>
+        <item name="colorPrimary">@color/mobivm_primary</item>
+        <item name="colorOnPrimary">@color/mobivm_on_primary</item>
+        <item name="colorPrimaryContainer">@color/mobivm_primary_container</item>
+        <item name="colorOnPrimaryContainer">@color/mobivm_on_primary_container</item>
+        <item name="colorSecondary">@color/mobivm_secondary</item>
+        <item name="colorOnSecondary">@color/mobivm_on_secondary</item>
+        <item name="colorSecondaryContainer">@color/mobivm_secondary_container</item>
+        <item name="colorOnSecondaryContainer">@color/mobivm_on_secondary_container</item>
+        <item name="colorTertiary">@color/mobivm_tertiary</item>
+        <item name="colorOnTertiary">@color/mobivm_on_tertiary</item>
+        <item name="colorTertiaryContainer">@color/mobivm_tertiary_container</item>
+        <item name="colorOnTertiaryContainer">@color/mobivm_on_tertiary_container</item>
+        <item name="colorError">@color/mobivm_error</item>
+        <item name="colorOnError">@color/mobivm_on_error</item>
+        <item name="colorErrorContainer">@color/mobivm_error_container</item>
+        <item name="colorOnErrorContainer">@color/mobivm_on_error_container</item>
+        <item name="android:colorBackground">@color/mobivm_background</item>
+        <item name="colorOnBackground">@color/mobivm_on_background</item>
+        <item name="colorSurface">@color/mobivm_surface</item>
+        <item name="colorOnSurface">@color/mobivm_on_surface</item>
+        <item name="colorSurfaceVariant">@color/mobivm_surface_variant</item>
+        <item name="colorOnSurfaceVariant">@color/mobivm_on_surface_variant</item>
+        <item name="colorOutline">@color/mobivm_outline</item>
+        <item name="colorOutlineVariant">@color/mobivm_outline_variant</item>
+        <item name="colorSurfaceInverse">@color/mobivm_inverse_surface</item>
+        <item name="colorOnSurfaceInverse">@color/mobivm_inverse_on_surface</item>
+        <item name="colorPrimaryInverse">@color/mobivm_inverse_primary</item>
+        <item name="colorSurfaceDim">@color/mobivm_surface_dim</item>
+        <item name="colorSurfaceBright">@color/mobivm_surface_bright</item>
+        <item name="colorSurfaceContainerLowest">@color/mobivm_surface_container_lowest</item>
+        <item name="colorSurfaceContainerLow">@color/mobivm_surface_container_low</item>
+        <item name="colorSurfaceContainer">@color/mobivm_surface_container</item>
+        <item name="colorSurfaceContainerHigh">@color/mobivm_surface_container_high</item>
+        <item name="colorSurfaceContainerHighest">@color/mobivm_surface_container_highest</item>
+        <item name="colorPrimaryFixed">@color/mobivm_primary_fixed</item>
+        <item name="colorPrimaryFixedDim">@color/mobivm_primary_fixed_dim</item>
+        <item name="colorOnPrimaryFixed">@color/mobivm_on_primary_fixed</item>
+        <item name="colorOnPrimaryFixedVariant">@color/mobivm_on_primary_fixed_variant</item>
+        <item name="colorSecondaryFixed">@color/mobivm_secondary_fixed</item>
+        <item name="colorSecondaryFixedDim">@color/mobivm_secondary_fixed_dim</item>
+        <item name="colorOnSecondaryFixed">@color/mobivm_on_secondary_fixed</item>
+        <item name="colorOnSecondaryFixedVariant">@color/mobivm_on_secondary_fixed_variant</item>
+        <item name="colorTertiaryFixed">@color/mobivm_tertiary_fixed</item>
+        <item name="colorTertiaryFixedDim">@color/mobivm_tertiary_fixed_dim</item>
+        <item name="colorOnTertiaryFixed">@color/mobivm_on_tertiary_fixed</item>
+        <item name="colorOnTertiaryFixedVariant">@color/mobivm_on_tertiary_fixed_variant</item>
+        <item name="shapeAppearanceCornerSmall">@style/ShapeAppearance.MobiVM.Small</item>
+        <item name="shapeAppearanceCornerMedium">@style/ShapeAppearance.MobiVM.Medium</item>
+        <item name="shapeAppearanceCornerLarge">@style/ShapeAppearance.MobiVM.Large</item>
         <item name="chipStyle">@style/AppTheme.WidgetGroupChip</item>
         <item name="windowActionModeOverlay">true</item>
         <item name="windowActionBarOverlay">true</item>
@@ -27,6 +78,27 @@
         <item name="preferenceTheme">@style/PreferenceThemeOverlay</item>
         <item name="materialSwitchStyle">@style/App.MaterialSwitch</item>
         <item name="colorCard">?attr/colorSurfaceContainerLowest</item>
+    </style>
+
+    <!-- MobiVM: the splash window shows the gradient straight away, so there's no flash of plain background. -->
+    <style name="Theme.MobiVM.Splash" parent="AppTheme">
+        <item name="android:windowBackground">@drawable/mobivm_splash_bg</item>
+    </style>
+
+    <!-- MobiVM shapes -->
+    <style name="ShapeAppearance.MobiVM.Small" parent="">
+        <item name="cornerFamily">rounded</item>
+        <item name="cornerSize">12dp</item>
+    </style>
+
+    <style name="ShapeAppearance.MobiVM.Medium" parent="">
+        <item name="cornerFamily">rounded</item>
+        <item name="cornerSize">20dp</item>
+    </style>
+
+    <style name="ShapeAppearance.MobiVM.Large" parent="">
+        <item name="cornerFamily">rounded</item>
+        <item name="cornerSize">28dp</item>
     </style>
 
     <style name="SwitchStyle" parent="Widget.Material3.CompoundButton.MaterialSwitch" />

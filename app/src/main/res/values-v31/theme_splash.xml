@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- MobiVM (Android 12+): system splash on the brand blue, then the gradient splash screen. -->
+    <style name="Theme.MobiVM.Splash" parent="AppTheme">
+        <item name="android:windowBackground">@drawable/mobivm_splash_bg</item>
+        <item name="android:windowSplashScreenBackground">#0666A8</item>
+    </style>
+</resources>

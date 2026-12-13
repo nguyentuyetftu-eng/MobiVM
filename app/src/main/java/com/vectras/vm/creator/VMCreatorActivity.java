@@ -57,6 +57,7 @@ import com.vectras.vm.utils.DialogUtils;
 import com.vectras.vm.utils.FileUtils;
 import com.vectras.vm.utils.ImageUtils;
 import com.vectras.vm.utils.IntentUtils;
+import com.vectras.vm.creator.utils.WindowsTemplates;
 import com.vectras.vm.utils.JSONUtils;
 import com.vectras.vm.utils.ProgressDialog;
 import com.vectras.vm.utils.UIUtils;
@@ -66,6 +67,7 @@ import org.json.JSONObject;
 
 import java.io.File;
 import java.util.ArrayList;
+import java.util.List;
 import java.util.HashMap;
 import java.util.Objects;
 import java.util.concurrent.ExecutorService;
@@ -200,6 +202,10 @@ public class VMCreatorActivity extends AppCompatActivity {
         });
 
         binding.lineardisclaimer.setOnClickListener(v -> DialogUtils.oneDialog(this, getResources().getString(R.string.dont_miss_out), getResources().getString(R.string.disclaimer_when_using_rom), getResources().getString(R.string.i_agree), true, R.drawable.verified_user_24px, true, null, null));
+
+        // MobiVM: one-tap Windows settings.
+        binding.lnWindowsTemplate.setOnClickListener(v -> showWindowsTemplates());
+        updateWindowsTemplateRow();
 
         binding.lnBoard.setOnClickListener(v -> {
             save();
@@ -538,7 +544,56 @@ public class VMCreatorActivity extends AppCompatActivity {
 
             if (current.fdb != null && !current.fdb.isEmpty())
                 current.fdb = (current.fdb.contains("/") ? current.fdb : VmFileManager.getPath(vmID, current.fdb));
+
+            updateWindowsTemplateRow();
         }
+    }
+
+    // ---- MobiVM: Windows templates ----
+
+    private void updateWindowsTemplateRow() {
+        if (binding == null) return;
+        boolean available = !WindowsTemplates.forArch(MainSettingsManager.getArch(this)).isEmpty();
+        binding.lnWindowsTemplate.setVisibility(available ? View.VISIBLE : View.GONE);
+    }
+
+    private void showWindowsTemplates() {
+        List<WindowsTemplates.Template> templates = WindowsTemplates.forArch(MainSettingsManager.getArch(this));
+        if (templates.isEmpty()) {
+            Toast.makeText(this, R.string.windows_template_unavailable, Toast.LENGTH_SHORT).show();
+            return;
+        }
+        String[] names = new String[templates.size()];
+        for (int i = 0; i < names.length; i++) names[i] = getString(templates.get(i).name);
+        new MaterialAlertDialogBuilder(this)
+                .setTitle(R.string.windows_template_pick)
+                .setItems(names, (dialog, which) -> applyWindowsTemplate(templates.get(which)))
+                .setNegativeButton(R.string.cancel, null)
+                .show();
+    }
+
+    private void applyWindowsTemplate(WindowsTemplates.Template template) {
+        save();
+        WindowsTemplates.apply(template, current);
+        String name = getString(template.name);
+        if (current.itemName == null || current.itemName.trim().isEmpty()) current.itemName = name;
+        loadConfig(null);
+
+        StringBuilder message = new StringBuilder(getString(template.note))
+                .append("\n\n").append(getString(R.string.windows_template_license));
+        if (template.officialIsoPage == null) {
+            message.append("\n\n").append(getString(template.name == R.string.win_10_arm
+                    ? R.string.win10_arm_note : R.string.windows_template_own_iso));
+        }
+        MaterialAlertDialogBuilder builder = new MaterialAlertDialogBuilder(this)
+                .setTitle(getString(R.string.windows_template_applied, name))
+                .setMessage(message.toString())
+                .setPositiveButton(R.string.ok, null);
+        if (template.officialIsoPage != null) {
+            String page = template.officialIsoPage;
+            builder.setNeutralButton(R.string.windows_template_get_iso, (d, w) -> IntentUtils.openUrl(this, page, true));
+        }
+        builder.show();
     }
 
     private void setDefault() {

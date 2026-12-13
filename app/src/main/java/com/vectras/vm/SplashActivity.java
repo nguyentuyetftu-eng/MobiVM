@@ -9,6 +9,8 @@ import android.os.Bundle;
 import android.util.Log;
 
 import androidx.appcompat.app.AppCompatActivity;
+import androidx.core.view.WindowCompat;
+import androidx.core.view.WindowInsetsControllerCompat;
 
 import com.vectras.qemu.Config;
 import com.vectras.qemu.MainSettingsManager;
@@ -39,6 +41,10 @@ public class SplashActivity extends AppCompatActivity {
         UIUtils.edgeToEdge(this);
         setContentView(R.layout.activity_splash);
         UIUtils.setOnApplyWindowInsetsListener(findViewById(R.id.main));
+        // MobiVM: white status and navigation bar icons on the gradient splash.
+        WindowInsetsControllerCompat bars = WindowCompat.getInsetsController(getWindow(), getWindow().getDecorView());
+        bars.setAppearanceLightStatusBars(false);
+        bars.setAppearanceLightNavigationBars(false);
 
         new Thread(() -> {
             setupFolders();

@@ -21,8 +21,8 @@ Android 6.0 or newer is required. A fast 64-bit phone with 8 GB of RAM is recomm
 
 | Architecture | Examples |
 | --- | --- |
-| x86-64 and i386 (PC) | Windows XP/7/10, Linux, ReactOS, FreeDOS, and **Android-x86 / Bliss OS** (a phone OS running on PC hardware) |
-| ARM64 | Linux for ARM, postmarketOS (a phone OS) |
+| x86-64 and i386 (PC) | Windows XP/7/10/11, Linux, ReactOS, FreeDOS, and **Android-x86 / Bliss OS** (a phone OS running on PC hardware) |
+| ARM64 | Windows 10 and 11 on ARM, Linux for ARM, postmarketOS (a phone OS) |
 | PowerPC | Mac OS 9, Mac OS X Tiger/Leopard |
 | **ARM 32-bit** (from Limbo) | Raspberry Pi 2, Versatile and Express boards, generic ARM Linux |
 | **PowerPC 64** (from Limbo) | IBM pSeries, Power Mac G5, PowerPC Linux and BSD |
@@ -54,12 +54,31 @@ Added in MobiVM (from Limbo PC Emulator):
 - Disable ACPI and disable HPET switches for PC machines
 - English and Vietnamese app text, plus the other languages from Vectras VM
 
+New in MobiVM:
+
+- **Windows templates.** In the machine creator, tap **Windows template** and pick Windows XP, 7, 10 or 11 (x86-64), or Windows 10 or 11 on ARM (ARM64). MobiVM fills in machine settings that each version supports without extra drivers, such as the network card, sound card, firmware and disk type. The Windows 11 template also works for older Windows 11 versions such as 21H2.
+- A new look: MobiVM's own blue-and-cyan colours, the Be Vietnam Pro font, a gradient home header, compact machine cards with a start button, and a new splash screen. To use your wallpaper's colours instead, turn on dynamic colour in **Settings → Theme**.
+
 ## How to use
 
 1. Install the APK and open MobiVM. The first launch sets up QEMU and needs an internet connection.
 2. Tap **+** and choose an architecture. For Windows or Android-x86, pick **x86-64**.
 3. Give the machine a name, then choose a disk image or create a new one, and add an installation ISO as the CD-ROM.
 4. Tap the machine to start it. The screen opens in the built-in VNC viewer.
+
+### Installing Windows
+
+MobiVM doesn't include or download Windows, and it doesn't support modified copies of Windows such as Tiny10 or Tiny11. Use an installation ISO and a licence you own.
+
+1. Get the ISO. Microsoft offers [Windows 11](https://www.microsoft.com/software-download/windows11), [Windows 11 on ARM](https://www.microsoft.com/software-download/windows11arm64) and [Windows 10](https://www.microsoft.com/software-download/windows10). Microsoft no longer offers Windows XP, Windows 7 or a Windows 10 on ARM ISO, so use your own installation disc image for those.
+2. Tap **+**, choose **x86-64** (or **ARM64** for Windows on ARM), then tap **Windows template** and pick your version.
+3. Add the ISO as the CD-ROM and create or choose a disk of at least 32 GB (64 GB for Windows 11), then start the machine.
+
+Things to know:
+
+- Windows 10 and 11 are very slow when emulated on a phone; Windows XP and 7 are far more usable.
+- Windows 11 setup checks for TPM 2.0 and Secure Boot, which this emulator doesn't provide. You may need to bypass those checks during setup.
+- Windows on ARM has no built-in driver for the virtual network card. Add the Windows VirtIO Drivers ISO from the Software Store as a second CD-ROM and install the driver from `NetKVM\w11\ARM64`.
 
 Tips:
 
@@ -102,5 +121,8 @@ MobiVM also builds on the work of:
 - [QEMU](https://www.qemu.org/), [Alpine Linux](https://www.alpinelinux.org/), [PRoot](https://proot-me.github.io/), [Termux](https://github.com/termux)
 - [QEMU 3dfx patches](https://github.com/kjliew/qemu-3dfx), [Mesa for Android Container](https://github.com/lfdevs/mesa-for-android-container)
 - [Glide](https://github.com/bumptech/glide), [Gson](https://github.com/google/gson), [OkHttp](https://github.com/square/okhttp), [ZoomImageView](https://github.com/k1slay/ZoomImageView)
+- [Be Vietnam Pro](https://github.com/bettergui/BeVietnamPro) font by Lâm Bảo, Tony Le and ViệtAnh Nguyễn (SIL Open Font License 1.1, included in `app/src/main/assets/licenses`)
+
+Windows is a trademark of Microsoft Corporation. MobiVM isn't affiliated with or endorsed by Microsoft.
 
 See also the [Terms of Service](TERMSOFSERVICE.md) and [Privacy Policy](PRIVACYANDPOLICY.md), which are also on the app's About screen.
