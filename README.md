@@ -79,6 +79,8 @@ The build is signed with the key in two repository secrets (**Settings → Secre
 
 Without them, the workflow signs with a temporary key, and that APK can't be updated in place by a later build. Never commit the keystore to this repository.
 
+The PRoot bootstrap archives in `app/src/main/assets/bootstrap/` come from Vectras VM and contain its app data path. `tools/patch-bootstrap.py` rewrites that path for MobiVM's app ID; run it again whenever you copy newer archives from upstream.
+
 To build locally, use Android Studio with JDK 21, put `mobivm.jks` in the project root and set `MOBIVM_STORE_PASSWORD` and `MOBIVM_KEY_PASSWORD`, then run `./gradlew assembleRelease`.
 
 ## Online files

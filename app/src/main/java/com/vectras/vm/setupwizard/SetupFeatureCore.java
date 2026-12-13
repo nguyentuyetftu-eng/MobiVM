@@ -32,8 +32,23 @@ public class SetupFeatureCore {
         return isInstalledProot(context) && isInstalledDistro(context);
     }
 
+    // MobiVM: the bundled bootstrap was rewritten for MobiVM's app ID (tools/patch-bootstrap.py).
+    // Copies unpacked before that fix point at Vectras' data folder, so without this marker
+    // the setup treats the bootstrap as missing and unpacks it again.
+    private static final String BOOTSTRAP_MARKER = "/usr/.mobivm-bootstrap-2";
+
     public static boolean isInstalledProot(Context context) {
-        return FileUtils.isFileExists(context.getFilesDir().getAbsolutePath() + "/usr/bin/proot");
+        String filesDir = context.getFilesDir().getAbsolutePath();
+        return FileUtils.isFileExists(filesDir + "/usr/bin/proot") && FileUtils.isFileExists(filesDir + BOOTSTRAP_MARKER);
+    }
+
+    private static void markBootstrapInstalled(Context context) {
+        try {
+            File marker = new File(context.getFilesDir().getAbsolutePath() + BOOTSTRAP_MARKER);
+            if (!marker.exists() && !marker.createNewFile()) Log.e(TAG, "markBootstrapInstalled: could not create marker");
+        } catch (IOException e) {
+            Log.e(TAG, "markBootstrapInstalled: ", e);
+        }
     }
 
     public static boolean isInstalledDistro(Context context) {
@@ -74,6 +89,7 @@ public class SetupFeatureCore {
                 if (!extractSystemFiles(context, "bootstrap", "", false)) {
                     if (!extractSystemFiles(context, "bootstrap", "", true)) return false;
                 }
+                markBootstrapInstalled(context);
 
                 /*if (!mkSymlinks(filesDir + "/usr/lib/")) {
                     lastErrorLog = "Failed to create symlinks.";
